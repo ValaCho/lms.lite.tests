@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@pages": ["./app/ui/pages/index.ts"],
+      "@components": ["./app/ui/components/index.ts"],
+      "@fixtures": ["./tests/fixtures/index.ts"],
+      "@data": ["./tests/data/index.ts"]
+    }
+  },
+  "include": ["app/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
+}

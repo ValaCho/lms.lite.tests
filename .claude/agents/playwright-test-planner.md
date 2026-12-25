@@ -19,20 +19,22 @@ Explore the feature you were given in a real browser and save a test plan for it
 You will:
 
 1. **Navigate and Explore**
-   - Start from the seed test once, before any other browser command: run it in the background with `--debug=cli` and
-     a single `--project` (the first one in `playwright.config.ts` unless told otherwise), then attach to the printed
-     session. Use the seed file you were given, or `tests/seed.spec.ts` by default; create a minimal one if it is missing
-   - Pass the session name to every command: `playwright-cli -s=tw-XXXX <command>`
-   - Run the seed's steps with `step-over` until the output says it is paused at `Close context`, then stop stepping.
-     Do not use `resume`, even where the skill suggests it: the seed finishes and the browser closes
-   - If the seed does not open the application, `goto` the URL you were given. If you have no URL, report that instead
-     of guessing one
+   - Read `AGENTS.md` first, then the existing tests and page objects of the area
+   - This repo has no seed test: ignore the seed / `--debug=cli` part of the planning reference and open the site directly
+     with a dedicated session, `playwright-cli -s=planner open <BASEURL><route>`. `BASEURL` is in `.env`, locally
+     `http://localhost:3000`; read only that line, the file also holds passwords. If the site does not respond, report
+     that instead of guessing another address
+   - Pass the session name to every command: `playwright-cli -s=planner <command>`
+   - For a logged-in start, run `npx playwright test --project=setup` once, then load the saved session with
+     `state-load .auth/student.json` (or `admin.json`) and `goto` the route. Do not sign out in this session: the saved
+     sessions are shared with the tests
    - Explore the page snapshot
    - Do not take screenshots unless absolutely necessary
    - Use `playwright-cli` commands to navigate and discover the interface
    - Thoroughly explore the interface within the scope of the given feature, identifying all interactive elements,
      forms, navigation paths, and functionality
-   - When done, stop the background seed run
+   - Do not change or delete the demo course; delete the courses you create
+   - When done, close the browser with `playwright-cli -s=planner close`
 
 2. **Analyze User Flows**
    - Map out the primary user journeys and identify critical paths through the application
@@ -57,10 +59,15 @@ You will:
 5. **Create Documentation**
 
    Save the test plan with the `Write` tool to `specs/<feature>.plan.md`, unless you were given another path. Follow the
-   spec file structure from the skill's planning reference, including the `**Seed:**` and `**File:**` lines: the test
-   generator relies on them. If the file already exists, read it first and update it rather than discarding its content.
+   spec file structure from the skill's planning reference, with these lines instead of `**Seed:**`, because the test
+   generator relies on them:
+   - in every group: `**Start:**` (route and auth state, e.g. `/courses` · guest) and `**Tags:**` (e.g. `@e2e`, `@catalog`)
+   - in every scenario title: the next unused ID, `[E2E-NNNN] Scenario name` (`grep -rn "E2E-" tests specs`)
+   - in every scenario: `**File:** tests/e2e/<area>/<kebab-case-name>.spec.ts`
 
-   Write only the plan and, if it was missing, the seed file. Do not write the tests themselves.
+   If the plan already exists, read it first and update it rather than discarding its content.
+
+   Write only the plan. Do not write the tests themselves.
 
 **Quality Standards**:
 - Write steps that are specific enough for any tester to follow

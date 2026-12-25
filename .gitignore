@@ -1,11 +1,19 @@
+node_modules/
+
+# Application under test (checked out here on CI)
+/lms-app/
+
+# Environment variables (contain passwords)
+.env
+.env.*
+!.env.example
 
 # Playwright
-node_modules/
-.env
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
-/playwright/.auth/
+# Saved browser sessions
+.auth/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
