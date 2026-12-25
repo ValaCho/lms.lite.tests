@@ -1,11 +1,16 @@
+node_modules/
+
+# Environment variables (contain passwords)
+.env
+.env.*
+!.env.example
 
 # Playwright
-node_modules/
-.env
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
-/playwright/.auth/
+# Saved browser sessions
+.auth/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
