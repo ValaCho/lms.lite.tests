@@ -4,7 +4,7 @@ description: Use this agent when you need to create comprehensive test plan for 
 tools: Glob, Grep, Read, Write, Edit, Bash, TaskStop, Skill
 skills:
   - playwright-cli
-model: sonnet
+model: opus
 color: green
 ---
 
