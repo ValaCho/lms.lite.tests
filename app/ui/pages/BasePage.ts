@@ -1,5 +1,5 @@
 import { expect, type Cookie, type Page } from '@playwright/test';
-import { Footer, Header } from '../components';
+import { Footer, Header } from '@app/ui/components';
 
 export abstract class BasePage {
   abstract url: string;
@@ -16,17 +16,9 @@ export abstract class BasePage {
     await this.page.goto(this.url);
   }
 
-  // For routes that redirect somewhere else, e.g. a protected page opened by a guest
+  // For addresses that differ from url, e.g. a course page with a slug
   async openPath(path: string): Promise<void> {
     await this.page.goto(path);
-  }
-
-  async reload(): Promise<void> {
-    await this.page.reload();
-  }
-
-  async clearCookies(): Promise<void> {
-    await this.page.context().clearCookies();
   }
 
   async expectUrl(url: string | RegExp): Promise<void> {

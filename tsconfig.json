@@ -8,6 +8,7 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
+      "@app/*": ["./app/*"],
       "@fixtures": ["./tests/fixtures/index.ts"],
       "@data": ["./tests/data/index.ts"]
     }

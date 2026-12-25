@@ -16,7 +16,7 @@ Always run it through Bash with the dedicated session `-s=generator` so you do n
 This repo has no seed test: ignore the seed / `--debug=cli` part of `references/test-generation.md` and open the
 site directly.
 
-# Repo rules (read `AGENTS.md` first)
+# Repo rules
 
 - Tests live in `tests/e2e/<area>/<kebab-case-name>.spec.ts` and import `test`/`expect` from `@fixtures`,
   **never** from `@playwright/test`.

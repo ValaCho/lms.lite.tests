@@ -34,7 +34,7 @@ add it to `tests/fixtures/pages.ts` in the same change. Components (`app/ui/comp
 (`app/ui/modals/`) are NOT registered: tests reach them through their owning page (`productPage.addToCartModal`,
 `cartPage.header`). No page object is finished until this is done. Three edits:
 
-1. Add `XPage` to the import list from the pages barrel: `import { ..., XPage } from '../../app/ui/pages';`
+1. Add `XPage` to the import list from the pages barrel: `import { ..., XPage } from '@app/ui/pages';`
    (export it from `app/ui/pages/index.ts` first).
 2. Add `xPage: XPage;` to the `PageFixtures` type.
 3. Add the fixture to `base.extend<PageFixtures>({ ... })`:

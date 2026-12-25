@@ -8,7 +8,7 @@ Header and footer are on every page, so `BasePage` creates them once.
 
 ```typescript
 import { expect, type Cookie, type Page } from '@playwright/test';
-import { Footer, Header } from '../components';
+import { Footer, Header } from '@app/ui/components';
 
 export abstract class BasePage {
   abstract url: string;
@@ -25,17 +25,9 @@ export abstract class BasePage {
     await this.page.goto(this.url);
   }
 
-  // For routes that redirect somewhere else, e.g. a protected page opened by a guest
+  // For addresses that differ from url, e.g. a course page with a slug
   async openPath(path: string): Promise<void> {
     await this.page.goto(path);
-  }
-
-  async reload(): Promise<void> {
-    await this.page.reload();
-  }
-
-  async clearCookies(): Promise<void> {
-    await this.page.context().clearCookies();
   }
 
   async expectUrl(url: string | RegExp): Promise<void> {
@@ -65,7 +57,7 @@ Courses list of the admin: composes the course form (one instance → field). Pa
 
 ```typescript
 import { expect, type Page } from '@playwright/test';
-import { CourseForm, type CourseFormData } from '../../components';
+import { CourseForm, type CourseFormData } from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { AdminCoursesPageLocators } from './AdminCoursesPageLocators';
 
@@ -120,7 +112,7 @@ Listing page: repeatable components are returned by methods, built from a list l
 
 ```typescript
 import { expect, type Page } from '@playwright/test';
-import { CourseCard } from '../../components';
+import { CourseCard } from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { CoursesCatalogPageLocators } from './CoursesCatalogPageLocators';
 
@@ -140,22 +132,14 @@ export class CoursesCatalogPage extends BasePage {
     );
   }
 
-  async fillSearch(query: string): Promise<void> {
-    await this.locators.searchInput.fill(query);
-  }
-
   async search(query: string): Promise<void> {
-    await this.fillSearch(query);
+    await this.locators.searchInput.fill(query);
     await this.applyFilters('q', query);
   }
 
   async filterByCategory(category: string): Promise<void> {
     await this.locators.categorySelect.selectOption({ label: category });
     await this.applyFilters('category', category);
-  }
-
-  async resetFilters(): Promise<void> {
-    await this.locators.resetLink.click();
   }
 
   async expectNothingFound(): Promise<void> {
@@ -165,11 +149,6 @@ export class CoursesCatalogPage extends BasePage {
 
   async expectCategoryAvailable(category: string): Promise<void> {
     await expect(this.locators.categoryOptions.filter({ hasText: category })).toHaveCount(1);
-  }
-
-  async expectFiltersCleared(): Promise<void> {
-    await expect(this.locators.searchInput).toHaveValue('');
-    await expect(this.locators.categorySelect).toHaveValue('');
   }
 
   // The form reloads the whole page. waitForURL also waits for the load event: leaving a page that is

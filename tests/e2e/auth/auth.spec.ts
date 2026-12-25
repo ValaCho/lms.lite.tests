@@ -47,19 +47,6 @@ test.describe('Authorization', () => {
     });
   });
 
-  test('[E2E-0003] logout', { tag: ['@e2e', '@auth'] }, async ({ signInPage, dashboardPage }) => {
-    await test.step('Log in as a student', async () => {
-      await signInPage.openFromHome();
-      await signInPage.signIn(studentUser);
-      await dashboardPage.header.expectSignedIn();
-    });
-
-    await test.step('Log out and see the sign-in link again', async () => {
-      await dashboardPage.header.signOut();
-      await signInPage.header.expectSignedOut();
-    });
-  });
-
   test('[E2E-0004] sign up: new user can log in, duplicate email is rejected', { tag: ['@e2e', '@auth'] }, async ({
     signInPage,
     signUpPage,

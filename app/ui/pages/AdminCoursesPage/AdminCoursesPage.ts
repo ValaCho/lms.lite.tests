@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { CourseForm, type CourseFormData } from '../../components';
+import { CourseForm, type CourseFormData } from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { AdminCoursesPageLocators } from './AdminCoursesPageLocators';
 

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { expectFieldInvalid, type ValidityKind } from '../../../utils/validation';
+import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
 import { BasePage } from '../BasePage';
 import type { SignUpData, SignUpField } from './SignUpPage.types';
 import { SignUpPageLocators } from './SignUpPageLocators';

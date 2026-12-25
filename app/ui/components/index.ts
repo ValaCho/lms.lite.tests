@@ -14,4 +14,3 @@ export { Footer } from './Footer/Footer';
 export { Header } from './Header/Header';
 export { HomeworkSubmission } from './HomeworkSubmission/HomeworkSubmission';
 export type { ReviewDecision } from './HomeworkSubmission/HomeworkSubmission.types';
-export { MemberRow } from './MemberRow/MemberRow';

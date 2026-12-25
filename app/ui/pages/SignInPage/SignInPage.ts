@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
-import type { Credentials } from '../../../api/authApi';
-import { captureApiCall, type ApiCall } from '../../../utils/apiCall';
-import { expectFieldInvalid, type ValidityKind } from '../../../utils/validation';
+import type { Credentials } from '@app/api/authApi';
+import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
+import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
 import { BasePage } from '../BasePage';
 import { SignInPageLocators } from './SignInPageLocators';
 

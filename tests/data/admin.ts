@@ -1,5 +1,4 @@
-import { uniqueName } from '../../app/utils/uniqueTitle';
-import { studentUser } from './users';
+import { uniqueName } from '@app/utils/uniqueTitle';
 
 export const createTestCourse = () => {
   const stamp = uniqueName('course');
@@ -17,9 +16,6 @@ export const createChapterTitle = (suffix: string) => uniqueName(`Розділ $
 export const markdown = (stamp: string) => ({
   heading: `Заголовок ${stamp}`,
   description: `## Заголовок ${stamp}\n\nОпис після редагування.`,
-  notesHeading: `Конспект ${stamp}`,
-  notes: `# Конспект ${stamp}\n\nТекст конспекту.`,
-  homework: `ДЗ ${stamp}`,
 });
 
 export const exerciseData = (stamp: string) => ({
@@ -40,11 +36,3 @@ export const exerciseData = (stamp: string) => ({
     ]),
   },
 });
-
-export const memberData = {
-  invalidEmail: 'not-an-email',
-  studentEmail: studentUser.email,
-};
-
-export const invalidVideoUrl = 'not-a-url';
-export const validVideoUrl = 'https://www.youtube.com/';

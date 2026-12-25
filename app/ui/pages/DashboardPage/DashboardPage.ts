@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { CourseProgressCard } from '../../components';
+import { CourseProgressCard } from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { DashboardPageLocators } from './DashboardPageLocators';
 

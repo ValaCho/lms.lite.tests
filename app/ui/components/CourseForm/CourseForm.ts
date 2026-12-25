@@ -1,5 +1,5 @@
 import { expect, type Locator } from '@playwright/test';
-import { expectFieldInvalid, type ValidityKind } from '../../../utils/validation';
+import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
 import { BaseForm } from '../BaseForm';
 import type { CourseFormData } from './CourseForm.types';
 import { CourseFormLocators } from './CourseFormLocators';

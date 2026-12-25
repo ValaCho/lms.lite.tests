@@ -1,5 +1,5 @@
-import { AdminCourseEditPage } from '../../app/ui/pages';
-import { sessionFile } from '../../app/utils/session';
+import { AdminCourseEditPage } from '@app/ui/pages';
+import { sessionFile } from '@app/utils/session';
 import { adminUser, createUniqueUser, DEMO_COURSE, type NewUser } from '../data';
 import { test as base } from './courses';
 

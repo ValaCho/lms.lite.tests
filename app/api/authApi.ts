@@ -1,5 +1,5 @@
 import { expect, type APIRequestContext } from '@playwright/test';
-import { env } from '../config/env';
+import { env } from '@app/config/env';
 
 export type Credentials = { email: string; password: string };
 

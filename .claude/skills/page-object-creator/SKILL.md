@@ -1,6 +1,6 @@
 ---
 name: page-object-creator
-description: Create or extend Page Objects, Components and Modals for the Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/modals, app/ui/components) and composition. Use when the user asks for a new page class, page methods or locators, or for a reusable UI block (header, footer, course card, exercise card, member row, course/chapter form, collapsible section) or a modal/dialog, or when a page object duplicates locators that belong to a shared block.
+description: Create or extend Page Objects, Components and Modals for the Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/modals, app/ui/components) and composition. Use when the user asks for a new page class, page methods or locators, or for a reusable UI block (header, footer, course card, exercise card, homework submission, course/chapter form, collapsible section) or a modal/dialog, or when a page object duplicates locators that belong to a shared block.
 ---
 
 # Page Object creator (component-based)
@@ -9,7 +9,7 @@ The LMS UI is built from repeated blocks: every page has the same header and foo
 on the dashboard, and the same course and chapter forms are used to create and to edit. Model the UI the same way:
 **pages are composed of components and modals**, and each block is described exactly once.
 
-Read `AGENTS.md` and the references in this skill's folder before writing code and match their style:
+Read the references in this skill's folder before writing code and match their style:
 
 | File | Shows |
 | --- | --- |
@@ -46,11 +46,11 @@ app/ui/
 
 - One folder per class, named after the class: `<Name>.ts`, `<Name>Locators.ts`, optional `<Name>.types.ts`.
   No `index.ts` inside class folders. Pages end in `Page`, modals end in `Modal`, components have no suffix (`Header`, `CourseCard`,
-  `MemberRow`, `ExerciseForm`).
+  `ExerciseForm`).
 - Each layer has a barrel (`components/index.ts`, `modals/index.ts`, `pages/index.ts`) that re-exports its base class
   and every class by its file path (`./Header/Header`). Export types with `export type`.
-- Path aliases in `tsconfig.json` (`compilerOptions.paths`): only `@fixtures` and `@data`. Pages,
-  components and modals are imported by relative paths. `include` already covers `app/**/*.ts`.
+- Path aliases in `tsconfig.json` (`compilerOptions.paths`): `@fixtures`, `@data` and `@app/*`. Use
+  `@app/...` across areas (`@app/ui/components`, `@app/utils/dialog`) and relative paths for neighbours (`../BasePage`). `include` already covers `app/**/*.ts`.
 
 > **Current state of the repo (check before relying on it):** `pages/` and `components/` exist. `modals/` does
 > not: the LMS has no modal windows, only native `confirm()` dialogs. For those call
@@ -66,18 +66,18 @@ pages  ──►  modals  ──►  components
 
 - Pages may use modals and components; modals may use components; components may use other components.
   **Never import upward** (a component never imports a modal or page; a modal never imports a page).
-- Inside `app/ui`, import another layer through its barrel with a relative path (`../../components`,
-  `../../modals`). Within a layer, import files directly (`./HeaderLocators`, `../BaseComponent`,
+- Inside `app/ui`, import another layer through its barrel with the alias (`@app/ui/components`,
+  `@app/ui/modals`). Within a layer, import files directly (`./HeaderLocators`, `../BaseComponent`,
   `../CollapsibleSection/CollapsibleSection`) — never your own layer's barrel.
 - `app/` never imports from `tests/`.
-- Tests and fixtures use the `@fixtures` and `@data` aliases; fixtures import pages by relative path.
+- Tests use the `@fixtures` and `@data` aliases; fixtures import pages from `@app/ui/pages`.
 
 ## When to extract a component or modal
 
 Extract when **any** of these is true:
 
 1. The block appears on 2+ pages (header, footer, course form, chapter form, collapsible section).
-2. The block repeats within one page (course cards, exercise cards, member rows, homework submissions).
+2. The block repeats within one page (course cards, exercise cards, homework submissions).
 3. It is a dialog with an open/close lifecycle → **modal** (overlay over the page, opened by an action, has a close
    button/Escape). Everything else embedded in the layout is a **component**.
 
@@ -100,7 +100,7 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
   camelCase (`newCourseForm`, `settingsForm`, `newChapterSection`). Tests reach them through the page:
   `adminCoursesPage.newCourseForm.submit()`.
 - Repeatable components are returned by **page methods**, not stored as fields, because the instance depends on data:
-  `courseByTitle(title: string): CourseCard`, `memberByEmail(email: string): MemberRow`. The page
+  `courseByTitle(title: string): CourseCard`, `exerciseByTitle(title: string): ExerciseCard`. The page
   keeps the list locator (`courseCards`) and narrows it with `.filter({ has: ... })` / `.nth()`.
 - A form component extends `BaseForm`. Use `save()` when the page stays open: it waits for "Збережено", so the next
   navigation does not race with the request. Use `submit()` for invalid data and for forms that open another page.
@@ -126,7 +126,7 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 
 ## Methods
 
-- Name methods for what the user does: `signIn`, `enroll`, `addChapter`, `resetFilters`, `signOut`.
+- Name methods for what the user does: `signIn`, `enroll`, `addChapter`, `filterByCategory`, `signOut`.
 - Assertions start with `expect`, return `Promise<void>`, and use web-first assertions (`toBeVisible`, `toHaveText`,
   `toContainText`, `toHaveCount`, `toHaveURL`). Never return booleans from `isVisible()` for tests to assert.
 - Native HTML5 validation is asserted with `expectFieldInvalid(field, kind)` from `app/utils/validation.ts`.
@@ -141,7 +141,7 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 
 ## Workflow
 
-1. Read `AGENTS.md`, then the existing pages and components of the area.
+1. Read the existing pages and components of the area.
 2. Inspect the live page with `playwright-cli` (named session, e.g. `-s=po`, `close` it at the end). Its browser
    does not use `playwright.config.ts`, so pass the full URL. Identify the blocks on the page and check which
    already exist in `app/ui/components/` and `app/ui/modals/`.

@@ -54,8 +54,31 @@ export default defineConfig(
 
   {
     files: ['tests/e2e/**/*.spec.ts'],
+    plugins: { playwright },
+    // Type information is needed for no-floating-promises
+    languageOptions: { parserOptions: { projectService: true } },
     rules: {
       'no-console': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      'playwright/no-identical-title': 'error',
+      // Tests stay high-level: this logic belongs to page objects and fixtures
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'ForStatement, ForOfStatement, ForInStatement, WhileStatement, DoWhileStatement',
+          message: 'No loops in tests: move them to a page object or a fixture.',
+        },
+        { selector: 'IfStatement', message: 'No if in tests: move it to a page object or a fixture.' },
+        { selector: 'NewExpression', message: 'No new in tests: use fixtures from @fixtures.' },
+        {
+          selector: 'ObjectPattern > Property[key.name="page"]',
+          message: 'No page in tests: use the page object fixtures.',
+        },
+        {
+          selector: 'CallExpression[callee.property.name="locator"]',
+          message: 'No locators in tests: they live in the <Name>Locators classes.',
+        },
+      ],
       'no-restricted-imports': [
         'error',
         { name: '@playwright/test', message: "Import test and expect from '@fixtures'." },
