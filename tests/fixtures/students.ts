@@ -8,9 +8,7 @@ import { test as coursesTest } from './courses';
 const base = mergeTests(coursesTest, consoleTest);
 
 export type StudentFixtures = {
-  // A new student who is signed in and enrolled in the demo course. Needs userToLogin: null.
   enrolledStudent: NewUser;
-  // Admin course page in a separate browser session, for tests where the main user is a student
   reviewerCourseEditPage: AdminCourseEditPage;
 };
 

@@ -14,7 +14,6 @@ export class ExerciseCardLocators {
     this.codeEditor = root.locator('textarea.code');
     this.checkAnswerButton = root.getByRole('button', { name: 'Перевірити відповідь' });
     this.runTestsButton = root.getByRole('button', { name: 'Запустити тести' });
-    // Quiz feedback or the list of code checks
     this.result = root.locator('pre.code-results');
     this.doneMarker = root.getByText('✓ Виконано');
   }

@@ -10,7 +10,6 @@ export class AdminChapterEditPageLocators {
   constructor(page: Page) {
     this.previewLink = page.getByRole('link', { name: 'Переглянути розділ' });
     this.exercisesHeading = page.getByRole('heading', { name: /^Вправи/ });
-    // Existing exercises and the "Нова вправа" block
     this.exerciseSections = page.locator(CollapsibleSection.selector);
   }
 }

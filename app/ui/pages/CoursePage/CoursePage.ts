@@ -19,7 +19,6 @@ export class CoursePage extends BasePage {
     await expect(this.locators.startLearningLink).toBeVisible();
   }
 
-  // Opens the first chapter
   async startLearning(): Promise<void> {
     await this.locators.startLearningLink.click();
     await this.expectUrl(/\/learn\//);
@@ -29,7 +28,6 @@ export class CoursePage extends BasePage {
     await expect(this.locators.title).toHaveText(title);
   }
 
-  // Markdown became a real heading and its source ("## ...") is not shown
   async expectDescriptionHeading(heading: string): Promise<void> {
     await expect(this.locators.description.getByRole('heading', { name: heading })).toBeVisible();
     await expect(this.locators.description).not.toContainText('##');

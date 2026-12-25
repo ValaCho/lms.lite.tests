@@ -1,7 +1,6 @@
 import { test } from '@fixtures';
 import { SESSION_COOKIE, studentUser } from '@data';
 
-// Logout revokes the session on the server, so the test signs in through the API and gets its own one
 test.use({ userToLogin: null });
 
 test.describe('Session', () => {

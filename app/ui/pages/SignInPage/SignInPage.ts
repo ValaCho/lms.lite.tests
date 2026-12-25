@@ -7,7 +7,6 @@ import { SignInPageLocators } from './SignInPageLocators';
 
 export class SignInPage extends StaticPage {
   readonly url = '/sign-in';
-
   private readonly locators: SignInPageLocators;
 
   constructor(page: Page) {
@@ -15,7 +14,6 @@ export class SignInPage extends StaticPage {
     this.locators = new SignInPageLocators(page);
   }
 
-  // The way a guest gets here: the site root, then the link in the header
   async openFromHome(): Promise<void> {
     await this.openPath('/');
     await this.openFromHeader();

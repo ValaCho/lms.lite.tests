@@ -5,7 +5,6 @@ import { DashboardPageLocators } from './DashboardPageLocators';
 
 export class DashboardPage extends StaticPage {
   readonly url = '/dashboard';
-
   private readonly locators: DashboardPageLocators;
 
   constructor(page: Page) {

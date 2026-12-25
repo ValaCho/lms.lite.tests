@@ -5,9 +5,9 @@ export const createTestCourse = () => {
 
   return {
     stamp,
-    title: `AT-${stamp}`,
+    title: `Smile course -${stamp}`,
     description: 'Курс створено автотестом',
-    category: `AT-${stamp}`,
+    category: `Test-${stamp}`,
   };
 };
 
@@ -22,14 +22,13 @@ export const exerciseData = (stamp: string) => ({
   quiz: {
     title: `Квіз ${stamp}`,
     prompt: 'Скільки буде 2 + 2?',
-    options: JSON.stringify(['3', '4', '5']), // the field accepts a JSON array of strings
-    answer: '1', // index of the correct option, zero-based -> "4"
+    options: JSON.stringify(['3', '4', '5']),
+    answer: '1',
   },
   code: {
     title: `Код ${stamp}`,
     prompt: 'Поверніть добуток a * b.',
     starter: 'function solve(a, b) {\n  // AT starter\n}',
-    // JSON array of checks: solve(...input) === expected
     tests: JSON.stringify([
       { input: [2, 3], expected: 6 },
       { input: [4, 5], expected: 20 },

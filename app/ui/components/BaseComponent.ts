@@ -1,6 +1,5 @@
 import { expect, type Locator } from '@playwright/test';
 
-// Every locator of a component is built from its root, never from the page
 export abstract class BaseComponent {
   constructor(protected readonly root: Locator) {}
 

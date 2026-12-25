@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { CollapsibleSection } from '@app/ui/components';
 
-// The site has no data-test attributes, so ids/classes/names are used.
 export class AdminCourseEditPageLocators {
   readonly settingsForm: Locator;
   readonly newChapterSection: Locator;
@@ -19,7 +18,6 @@ export class AdminCourseEditPageLocators {
       .locator(CollapsibleSection.selector)
       .filter({ has: page.locator('summary', { hasText: 'Новий розділ' }) });
     this.chapterLinks = page.locator('#main a[href*="/chapters/"]');
-    // Shown on the chapter page that opens after a chapter is created
     this.backToCourseLink = page.getByRole('link', { name: '← До курсу' });
     this.homeworkSubmissions = page
       .locator('section.panel')

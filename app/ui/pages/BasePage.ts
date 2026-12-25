@@ -10,7 +10,6 @@ export abstract class BasePage {
     this.footer = new Footer(page);
   }
 
-  // For addresses without a constant url, e.g. a course page with a slug
   async openPath(path: string): Promise<void> {
     await this.page.goto(path);
   }

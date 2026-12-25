@@ -58,7 +58,6 @@ test.describe('Authorization', () => {
 });
 
 test.describe('Authorization: rejected by the server', () => {
-  // The browser logs the API answers for a wrong password (401) and an already registered email (409)
   test.use({ allowedConsoleErrors: /status of (401|409)/ });
 
   test('[E2E-0002] login with a wrong password is rejected', { tag: ['@e2e', '@auth'] }, async ({ signInPage }) => {

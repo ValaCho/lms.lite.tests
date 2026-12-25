@@ -3,7 +3,6 @@ import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
 import { BaseComponent } from '../BaseComponent';
 import { ExerciseCardLocators } from './ExerciseCardLocators';
 
-// One exercise (quiz or code) on the exercises tab of a chapter
 export class ExerciseCard extends BaseComponent {
   static readonly selector = 'article.panel';
 

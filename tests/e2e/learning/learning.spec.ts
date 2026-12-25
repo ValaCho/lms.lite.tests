@@ -1,7 +1,6 @@
 import { test, expect } from '@fixtures';
 import { DEMO_COURSE, learningData } from '@data';
 
-// Each test works with a new student (enrolledStudent)
 test.use({ userToLogin: null });
 
 test.describe('Student learning', () => {

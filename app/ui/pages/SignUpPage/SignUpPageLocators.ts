@@ -1,6 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
 
-// The site has no data-test attributes, so ids/classes/names are used.
 export class SignUpPageLocators {
   readonly nameInput: Locator;
   readonly emailInput: Locator;

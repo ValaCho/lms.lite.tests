@@ -2,7 +2,6 @@ import { expect, type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
 import { CourseProgressCardLocators } from './CourseProgressCardLocators';
 
-// One course on the dashboard with the student's progress
 export class CourseProgressCard extends BaseComponent {
   static readonly selector = 'article.card';
 
