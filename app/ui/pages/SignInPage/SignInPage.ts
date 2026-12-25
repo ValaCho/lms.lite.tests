@@ -2,11 +2,11 @@ import { expect, type Page } from '@playwright/test';
 import type { Credentials } from '@app/api/authApi';
 import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
 import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { SignInPageLocators } from './SignInPageLocators';
 
-export class SignInPage extends BasePage {
-  url = '/sign-in';
+export class SignInPage extends StaticPage {
+  readonly url = '/sign-in';
 
   private readonly locators: SignInPageLocators;
 

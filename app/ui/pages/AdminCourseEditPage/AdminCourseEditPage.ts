@@ -11,8 +11,6 @@ import { BasePage } from '../BasePage';
 import { AdminCourseEditPageLocators } from './AdminCourseEditPageLocators';
 
 export class AdminCourseEditPage extends BasePage {
-  url = '/admin/courses';
-
   readonly settingsForm: CourseForm;
   readonly newChapterSection: CollapsibleSection;
 
@@ -26,7 +24,7 @@ export class AdminCourseEditPage extends BasePage {
   }
 
   async openBySlug(slug: string): Promise<void> {
-    await this.openPath(`${this.url}/${slug}`);
+    await this.openPath(this.pathOf(slug));
   }
 
   async saveSettings(data: CourseFormData): Promise<void> {
@@ -78,11 +76,15 @@ export class AdminCourseEditPage extends BasePage {
   // Existence is checked with an HTTP request (not a page visit), so a deleted course
   // does not leave a 404 in the browser console.
   async deleteCourseIfExists(slug: string): Promise<void> {
-    const response = await this.page.request.get(`${this.url}/${slug}`);
+    const response = await this.page.request.get(this.pathOf(slug));
 
     if (response.ok()) {
       await this.openBySlug(slug);
       await this.deleteCourse();
     }
+  }
+
+  private pathOf(slug: string): string {
+    return `/admin/courses/${slug}`;
   }
 }

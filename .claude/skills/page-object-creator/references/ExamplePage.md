@@ -11,8 +11,6 @@ import { expect, type Cookie, type Page } from '@playwright/test';
 import { Footer, Header } from '@app/ui/components';
 
 export abstract class BasePage {
-  abstract url: string;
-
   readonly header: Header;
   readonly footer: Footer;
 
@@ -21,11 +19,7 @@ export abstract class BasePage {
     this.footer = new Footer(page);
   }
 
-  async open(): Promise<void> {
-    await this.page.goto(this.url);
-  }
-
-  // For addresses that differ from url, e.g. a course page with a slug
+  // For addresses without a constant url, e.g. a course page with a slug
   async openPath(path: string): Promise<void> {
     await this.page.goto(path);
   }
@@ -50,6 +44,24 @@ export abstract class BasePage {
 }
 ```
 
+## `app/ui/pages/StaticPage.ts`
+
+Base of the pages with a constant address: only they have `url` and `open()`.
+
+```typescript
+import { BasePage } from './BasePage';
+
+// A page with a constant address. Pages whose address has a slug or an id extend BasePage instead:
+// they have no open(), so a test cannot open the wrong page by mistake.
+export abstract class StaticPage extends BasePage {
+  abstract readonly url: string;
+
+  async open(): Promise<void> {
+    await this.page.goto(this.url);
+  }
+}
+```
+
 ## `app/ui/pages/AdminCoursesPage/AdminCoursesPage.ts`
 
 Courses list of the admin: composes the course form (one instance → field). Page-only elements stay in
@@ -58,11 +70,11 @@ Courses list of the admin: composes the course form (one instance → field). Pa
 ```typescript
 import { expect, type Page } from '@playwright/test';
 import { CourseForm, type CourseFormData } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { AdminCoursesPageLocators } from './AdminCoursesPageLocators';
 
-export class AdminCoursesPage extends BasePage {
-  url = '/admin/courses';
+export class AdminCoursesPage extends StaticPage {
+  readonly url = '/admin/courses';
 
   readonly newCourseForm: CourseForm;
 
@@ -113,11 +125,11 @@ Listing page: repeatable components are returned by methods, built from a list l
 ```typescript
 import { expect, type Page } from '@playwright/test';
 import { CourseCard } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { CoursesCatalogPageLocators } from './CoursesCatalogPageLocators';
 
-export class CoursesCatalogPage extends BasePage {
-  url = '/courses';
+export class CoursesCatalogPage extends StaticPage {
+  readonly url = '/courses';
 
   private readonly locators: CoursesCatalogPageLocators;
 

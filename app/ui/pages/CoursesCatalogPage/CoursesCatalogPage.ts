@@ -1,10 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import { CourseCard } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { CoursesCatalogPageLocators } from './CoursesCatalogPageLocators';
 
-export class CoursesCatalogPage extends BasePage {
-  url = '/courses';
+export class CoursesCatalogPage extends StaticPage {
+  readonly url = '/courses';
 
   private readonly locators: CoursesCatalogPageLocators;
 

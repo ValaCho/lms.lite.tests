@@ -1,11 +1,11 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import type { SignUpData, SignUpField } from './SignUpPage.types';
 import { SignUpPageLocators } from './SignUpPageLocators';
 
-export class SignUpPage extends BasePage {
-  url = '/sign-up';
+export class SignUpPage extends StaticPage {
+  readonly url = '/sign-up';
 
   private readonly locators: SignUpPageLocators;
 

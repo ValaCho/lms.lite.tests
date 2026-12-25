@@ -4,14 +4,7 @@ import { adminUser, createTestCourse, markdown } from '@data';
 test.use({ userToLogin: adminUser });
 
 test.describe('Admin courses', () => {
-  test('[E2E-0018] course without a title is not created, draft is not visible in the catalog', { tag: ['@e2e', '@admin'] }, async ({
-    adminCoursesPage,
-    adminCourseEditPage,
-    catalogPage,
-    courseTracker,
-  }) => {
-    const data = createTestCourse();
-
+  test('[E2E-0018] course without a title is not created', { tag: ['@e2e', '@admin'] }, async ({ adminCoursesPage }) => {
     const coursesBefore = await test.step('Open the courses list', async () => {
       await adminCoursesPage.open();
       return adminCoursesPage.countCourses();
@@ -22,8 +15,17 @@ test.describe('Admin courses', () => {
       await adminCoursesPage.newCourseForm.expectTitleInvalid('valueMissing');
       await adminCoursesPage.expectCoursesCount(coursesBefore);
     });
+  });
 
-    const slug = await test.step('Create an unpublished course', async () => {
+  test('[E2E-0029] new course is a draft and is not visible in the catalog', { tag: ['@e2e', '@admin'] }, async ({
+    adminCoursesPage,
+    catalogPage,
+    courseTracker,
+  }) => {
+    const data = createTestCourse();
+
+    await test.step('Create a course: it is not published by default', async () => {
+      await adminCoursesPage.open();
       await adminCoursesPage.newCourseForm.fill({
         title: data.title,
         description: data.description,
@@ -31,26 +33,34 @@ test.describe('Admin courses', () => {
       });
       await adminCoursesPage.newCourseForm.expectNotPublished();
       await adminCoursesPage.newCourseForm.submit();
-
-      const createdSlug = await adminCoursesPage.waitForCreatedCourse();
-      // Deleted by the fixture if the test fails before the delete step
-      courseTracker.track(createdSlug);
-      return createdSlug;
+      // Deleted by the fixture after the test
+      courseTracker.track(await adminCoursesPage.waitForCreatedCourse());
     });
 
-    await test.step('The course is in the admin list but the draft is not in the catalog', async () => {
+    await test.step('The course is in the admin list', async () => {
       await adminCoursesPage.open();
       await adminCoursesPage.expectCourseListed(data.title);
+    });
 
+    await test.step('The draft is not in the catalog', async () => {
       await catalogPage.open();
       await catalogPage.courseByTitle(data.title).expectAbsent();
     });
+  });
 
+  test('[E2E-0030] delete a course', { tag: ['@e2e', '@admin'] }, async ({
+    adminCoursesPage,
+    adminCourseEditPage,
+    testCourse,
+  }) => {
     await test.step('Delete the course', async () => {
-      await adminCourseEditPage.openBySlug(slug);
+      await adminCourseEditPage.openBySlug(testCourse.slug);
       await adminCourseEditPage.deleteCourse();
+    });
+
+    await test.step('The course is no longer in the admin list', async () => {
       await adminCoursesPage.open();
-      await adminCoursesPage.expectCourseNotListed(data.title);
+      await adminCoursesPage.expectCourseNotListed(testCourse.title);
     });
   });
 

@@ -1,7 +1,11 @@
+import { mergeTests } from '@playwright/test';
 import { AdminCourseEditPage } from '@app/ui/pages';
 import { sessionFile } from '@app/utils/session';
 import { adminUser, createUniqueUser, DEMO_COURSE, type NewUser } from '../data';
-import { test as base } from './courses';
+import { collectConsoleErrors, test as consoleTest } from './console';
+import { test as coursesTest } from './courses';
+
+const base = mergeTests(coursesTest, consoleTest);
 
 export type StudentFixtures = {
   // A new student who is signed in and enrolled in the demo course. Needs userToLogin: null.
@@ -23,9 +27,10 @@ export const test = base.extend<StudentFixtures>({
     await use(user);
   },
 
-  reviewerCourseEditPage: async ({ browser, baseURL }, use) => {
+  reviewerCourseEditPage: async ({ browser, baseURL, consoleErrors }, use) => {
     const context = await browser.newContext({ baseURL, storageState: sessionFile(adminUser.role) });
 
+    collectConsoleErrors(context, consoleErrors);
     await use(new AdminCourseEditPage(await context.newPage()));
     await context.close();
   },

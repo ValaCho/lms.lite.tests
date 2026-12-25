@@ -2,8 +2,6 @@ import { expect, type Cookie, type Page } from '@playwright/test';
 import { Footer, Header } from '@app/ui/components';
 
 export abstract class BasePage {
-  abstract url: string;
-
   readonly header: Header;
   readonly footer: Footer;
 
@@ -12,11 +10,7 @@ export abstract class BasePage {
     this.footer = new Footer(page);
   }
 
-  async open(): Promise<void> {
-    await this.page.goto(this.url);
-  }
-
-  // For addresses that differ from url, e.g. a course page with a slug
+  // For addresses without a constant url, e.g. a course page with a slug
   async openPath(path: string): Promise<void> {
     await this.page.goto(path);
   }

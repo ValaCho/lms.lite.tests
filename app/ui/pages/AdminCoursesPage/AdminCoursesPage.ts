@@ -1,10 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import { CourseForm, type CourseFormData } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { AdminCoursesPageLocators } from './AdminCoursesPageLocators';
 
-export class AdminCoursesPage extends BasePage {
-  url = '/admin/courses';
+export class AdminCoursesPage extends StaticPage {
+  readonly url = '/admin/courses';
 
   readonly newCourseForm: CourseForm;
 

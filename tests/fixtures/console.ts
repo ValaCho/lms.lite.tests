@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type BrowserContext } from '@playwright/test';
 
 export type ConsoleFixtures = {
   // Console errors that are expected in a spec, e.g. test.use({ allowedConsoleErrors: /status of 401/ }).
@@ -8,17 +8,23 @@ export type ConsoleFixtures = {
   consoleErrors: string[];
 };
 
+// Listens to every page of the context. A fixture that opens its own context must call it too,
+// otherwise the errors of that context are lost.
+export function collectConsoleErrors(context: BrowserContext, errors: string[]): void {
+  context.on('console', (message) => {
+    if (message.type() === 'error') errors.push(`console.error: ${message.text()}`);
+  });
+  context.on('weberror', (webError) => errors.push(`pageerror: ${webError.error().message}`));
+}
+
 export const test = base.extend<ConsoleFixtures>({
   allowedConsoleErrors: [null, { option: true }],
 
   consoleErrors: [
-    async ({ page, allowedConsoleErrors }, use, testInfo) => {
+    async ({ context, allowedConsoleErrors }, use, testInfo) => {
       const errors: string[] = [];
 
-      page.on('console', (message) => {
-        if (message.type() === 'error') errors.push(`console.error: ${message.text()}`);
-      });
-      page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+      collectConsoleErrors(context, errors);
 
       await use(errors);
 

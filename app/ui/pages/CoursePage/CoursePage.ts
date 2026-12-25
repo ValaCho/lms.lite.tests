@@ -3,8 +3,6 @@ import { BasePage } from '../BasePage';
 import { CoursePageLocators } from './CoursePageLocators';
 
 export class CoursePage extends BasePage {
-  url = '/courses';
-
   private readonly locators: CoursePageLocators;
 
   constructor(page: Page) {
@@ -13,7 +11,7 @@ export class CoursePage extends BasePage {
   }
 
   async openBySlug(slug: string): Promise<void> {
-    await this.openPath(`${this.url}/${slug}`);
+    await this.openPath(`/courses/${slug}`);
   }
 
   async enroll(): Promise<void> {
