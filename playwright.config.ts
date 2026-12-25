@@ -45,11 +45,5 @@ export default defineConfig({
       dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'] },
     },
-    {
-      name: 'search',
-      testIgnore: /.*\.setup\.ts/,
-      dependencies: ['setup'],
-      use: { ...devices['Desktop Chrome'] },
-    },
   ],
 });

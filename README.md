@@ -10,7 +10,7 @@ E2E-автотести для навчальної платформи Dojo LMS L
 npm install
 npx playwright install chromium
 cp .env.example .env
-npx playwright test --project=chromium
+npm test
 ```
 
 Перед запуском заповніть `.env`:
@@ -27,19 +27,19 @@ npx playwright test --project=chromium
 
 | Команда | Що робить |
 |---|---|
-| `npm test` | усі тести в обох проєктах, `chromium` і `search` |
+| `npm test` | усі тести в Chromium |
 | `npm run test:headed` | те саме з видимим браузером |
 | `npm run test:ui` | інтерактивний режим Playwright |
 | `npm run report` | HTML-звіт останнього запуску |
 | `npm run typecheck` | перевірка типів |
 | `npm run lint` | перевірка ESLint |
 
-Проєкти `chromium` і `search` зараз мають однакові налаштування, тому `npm test` запускає кожен тест двічі. Для одного прогону додайте `--project=chromium`:
+Запустити лише частину тестів:
 
 ```bash
 npx playwright test tests/e2e/auth --project=chromium    # одна папка
 npx playwright test -g "E2E-0019" --project=chromium     # один тест за ID
-npx playwright test --grep @catalog --project=chromium   # за тегом
+npx playwright test -g "@catalog" --project=chromium     # за тегом
 ```
 
 ## Структура
@@ -67,6 +67,10 @@ specs/             тест-плани
 - **Вхід:** типово тест працює як студент. Іншого користувача задає `test.use({ userToLogin: adminUser })`, гостя `test.use({ userToLogin: null })`.
 - **Помилки в консолі браузера** валять тест. Очікувані дозволяє `test.use({ allowedConsoleErrors: /status of 401/ })`.
 - **Дані:** курси, створені тестами, видаляються автоматично. Зареєстровані тестами студенти лишаються в базі.
+
+## Якщо тести входу падають з 429
+
+Застосунок дозволяє 20 входів на один email за 15 хвилин і рахує також успішні. Повний прогін входить як студент 5 разів, тому після чотирьох прогонів поспіль тести входу впадуть з помилкою «Забагато спроб». Зачекайте 15 хвилин і запустіть знову.
 
 ## Відомі баги застосунку
 

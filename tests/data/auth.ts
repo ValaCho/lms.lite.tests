@@ -11,8 +11,8 @@ export const authTexts = {
   welcome: (name: string) => `Вітаємо, ${name}`,
 };
 
-// The server blocks sign-in for 15 minutes after several failed attempts (429).
-// Failed-login tests use a throwaway email so they never lock the shared student/admin accounts.
+// The server allows 20 sign-ins per email in 15 minutes, successful ones included, then answers 429.
+// Failed-login tests use a throwaway email so they do not spend the limit of the shared accounts.
 export const unknownUserEmail = () => `e2e-unknown-${uniqueStamp()}@dojo.test`;
 
 export const wrongPassword = () => `wrong-${uniqueStamp()}`;

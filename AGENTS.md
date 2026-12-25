@@ -34,7 +34,8 @@ Setup and commands for people are in `README.md`.
 - `testCourse`, `testChapter` (need `adminUser`) and `enrolledStudent` (needs `null`) prepare data. A course created by
   the test itself goes to `courseTracker.track(slug)`, so it is deleted even if the test fails.
 - The demo course `demo-playwright` is shared: do not edit or delete it.
-- Failed sign-ins use `unknownUserEmail()`: several failures block an account for 15 minutes.
+- The application allows 20 sign-ins per email in 15 minutes and counts successful ones too, then answers 429. A full run
+  signs the student in 5 times, so do not repeat full runs in a loop. Failed sign-ins use `unknownUserEmail()`.
 
 ## Application behaviour to know
 
