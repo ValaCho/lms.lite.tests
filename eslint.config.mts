@@ -4,7 +4,14 @@ import playwright from 'eslint-plugin-playwright';
 
 export default defineConfig(
   {
-    ignores: ['**/node_modules/', '**/playwright-report/', '**/test-results/', '**/.auth/'],
+    ignores: [
+      '**/node_modules/',
+      '**/playwright-report/',
+      '**/test-results/',
+      '**/.auth/',
+      // The application under test is checked out here on CI; it is not our code
+      'lms-app/',
+    ],
   },
 
   tseslint.configs.recommended,

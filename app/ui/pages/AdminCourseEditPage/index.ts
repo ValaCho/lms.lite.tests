@@ -1,0 +1,1 @@
+export { AdminCourseEditPage } from './AdminCourseEditPage';

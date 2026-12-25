@@ -1,25 +1,109 @@
 name: Playwright Tests
+
 on:
   workflow_dispatch:
-    
+
+concurrency:
+  group: playwright-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  APP_REPO: qa-senpai/dojo.lms.lite
+  APP_REF: 76f930294a6218d0a3b15160aa3feec3e7656bc6
+  # The application under test. Not "app": that folder holds the page objects of this repository.
+  APP_DIR: lms-app
+  APP_URL: http://127.0.0.1:3000
+  BASEURL: http://127.0.0.1:3000
+
 jobs:
   test:
-    timeout-minutes: 60
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - name: Check required secrets
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
+        run: |
+          if [ -z "$ADMIN_PASSWORD" ] || [ -z "$STUDENT_PASSWORD" ]; then
+            echo "::error::Add repository secrets ADMIN_PASSWORD and STUDENT_PASSWORD (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+
+      - name: Checkout tests
+        uses: actions/checkout@v4
+
+      - name: Checkout application
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.APP_REPO }}
+          ref: ${{ env.APP_REF }}
+          path: ${{ env.APP_DIR }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ${{ env.APP_DIR }}/package-lock.json
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Install and build the application
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Seed the database and start the application
+        working-directory: ${{ env.APP_DIR }}
+        env:
+          SEED_ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          SEED_STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
+        run: |
+          npm run db:seed
+          nohup npm start > "$RUNNER_TEMP/lms-app.log" 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null "$APP_URL/sign-in" && exit 0
+            sleep 1
+          done
+          echo "::error::The application did not start in 60 seconds"
+          cat "$RUNNER_TEMP/lms-app.log"
+          exit 1
+
+      - name: Run Playwright tests
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
+        run: npm test
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload application log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-log
+          path: ${{ runner.temp }}/lms-app.log
+          retention-days: 7

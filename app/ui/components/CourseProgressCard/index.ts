@@ -1,0 +1,1 @@
+export { CourseProgressCard } from './CourseProgressCard';

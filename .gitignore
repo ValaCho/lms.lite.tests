@@ -1,5 +1,8 @@
 node_modules/
 
+# Application under test (checked out here on CI)
+/lms-app/
+
 # Environment variables (contain passwords)
 .env
 .env.*

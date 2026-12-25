@@ -1,0 +1,1 @@
+export { AdminChapterEditPage } from './AdminChapterEditPage';

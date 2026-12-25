@@ -7,4 +7,8 @@ export abstract class BaseComponent {
   async expectVisible(): Promise<void> {
     await expect(this.root).toBeVisible();
   }
+
+  async expectAbsent(): Promise<void> {
+    await expect(this.root).toHaveCount(0);
+  }
 }
