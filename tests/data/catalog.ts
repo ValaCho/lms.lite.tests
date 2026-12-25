@@ -1,4 +1,4 @@
-import { uniqueName } from '../../app/utils/unique';
+import { uniqueName } from '@app/utils/uniqueTitle';
 
 /** Demo course that already exists on the site (read-only - do not modify). */
 export const DEMO_COURSE = {

@@ -8,8 +8,7 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@pages": ["./app/ui/pages/index.ts"],
-      "@components": ["./app/ui/components/index.ts"],
+      "@app/*": ["./app/*"],
       "@fixtures": ["./tests/fixtures/index.ts"],
       "@data": ["./tests/data/index.ts"]
     }

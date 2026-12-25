@@ -19,7 +19,7 @@ Explore the feature you were given in a real browser and save a test plan for it
 You will:
 
 1. **Navigate and Explore**
-   - Read `AGENTS.md` first, then the existing tests and page objects of the area
+   - Read the existing tests and page objects of the area first
    - This repo has no seed test: ignore the seed / `--debug=cli` part of the planning reference and open the site directly
      with a dedicated session, `playwright-cli -s=planner open <BASEURL><route>`. `BASEURL` is in `.env`, locally
      `http://localhost:3000`; read only that line, the file also holds passwords. If the site does not respond, report

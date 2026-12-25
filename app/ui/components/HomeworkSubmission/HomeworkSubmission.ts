@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
-import { CollapsibleSection } from '../CollapsibleSection';
+import { CollapsibleSection } from '../CollapsibleSection/CollapsibleSection';
 import type { ReviewDecision } from './HomeworkSubmission.types';
 import { HomeworkSubmissionLocators } from './HomeworkSubmissionLocators';
 

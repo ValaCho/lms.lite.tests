@@ -7,7 +7,6 @@ export type ApiCall = {
   response: unknown;
 };
 
-// Runs a UI action and captures the POST request it triggers
 export async function captureApiCall(
   page: Page,
   urlPart: string,
@@ -18,7 +17,6 @@ export async function captureApiCall(
     action(),
   ]);
 
-  // Passwords must not leak into assertion diffs and CI reports
   const { password: _password, ...request } = response.request().postDataJSON() ?? {};
 
   return {

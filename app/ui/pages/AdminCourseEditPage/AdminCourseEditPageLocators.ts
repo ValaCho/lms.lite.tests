@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { CollapsibleSection } from '../../components';
+import { CollapsibleSection } from '@app/ui/components';
 
 // The site has no data-test attributes, so ids/classes/names are used.
 export class AdminCourseEditPageLocators {
@@ -8,17 +8,9 @@ export class AdminCourseEditPageLocators {
   readonly chapterLinks: Locator;
   readonly backToCourseLink: Locator;
   readonly homeworkSubmissions: Locator;
-  readonly membersHeading: Locator;
-  readonly memberEmailInput: Locator;
-  readonly addMemberButton: Locator;
-  readonly memberRows: Locator;
   readonly deleteCourseButton: Locator;
 
   constructor(page: Page) {
-    const members = page
-      .locator('section.panel')
-      .filter({ has: page.getByRole('heading', { name: /^Учасники/ }) });
-
     this.settingsForm = page
       .locator('section.panel')
       .filter({ has: page.getByRole('heading', { name: 'Налаштування курсу' }) })
@@ -33,10 +25,6 @@ export class AdminCourseEditPageLocators {
       .locator('section.panel')
       .filter({ has: page.getByRole('heading', { name: 'Домашні роботи' }) })
       .locator(CollapsibleSection.selector);
-    this.membersHeading = members.getByRole('heading');
-    this.memberEmailInput = members.locator('input[name="email"]');
-    this.addMemberButton = members.getByRole('button', { name: 'Додати учасника' });
-    this.memberRows = members.locator('ul.list > li');
     this.deleteCourseButton = page.getByRole('button', { name: 'Видалити курс' });
   }
 }

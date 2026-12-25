@@ -1,14 +1,12 @@
 import { expect, type Page } from '@playwright/test';
-import { acceptNextDialog } from '../../../utils/dialog';
-import { expectFieldInvalid, type ValidityKind } from '../../../utils/validation';
+import { acceptNextDialog } from '@app/utils/dialog';
 import {
   ChapterForm,
   CollapsibleSection,
   CourseForm,
   HomeworkSubmission,
-  MemberRow,
   type CourseFormData,
-} from '../../components';
+} from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { AdminCourseEditPageLocators } from './AdminCourseEditPageLocators';
 
@@ -51,10 +49,6 @@ export class AdminCourseEditPage extends BasePage {
     await this.page.waitForURL((url) => !url.pathname.includes('/chapters/'));
   }
 
-  async moveChapterDown(title: string): Promise<void> {
-    await this.page.getByRole('button', { name: `↓ ${title}` }).click();
-  }
-
   async openChapter(title: string): Promise<void> {
     await this.locators.chapterLinks.filter({ hasText: title }).click();
     await this.expectUrl(/\/chapters\//);
@@ -64,10 +58,6 @@ export class AdminCourseEditPage extends BasePage {
     await expect(this.locators.chapterLinks.filter({ hasText: title })).toBeVisible();
   }
 
-  async expectChaptersOrder(titles: string[]): Promise<void> {
-    await expect(this.locators.chapterLinks).toHaveText(titles);
-  }
-
   // Homework
   homeworkByStudent(studentName: string): HomeworkSubmission {
     return new HomeworkSubmission(
@@ -75,24 +65,6 @@ export class AdminCourseEditPage extends BasePage {
         has: this.page.locator('summary', { hasText: studentName }),
       }),
     );
-  }
-
-  // Members
-  memberByEmail(email: string): MemberRow {
-    return new MemberRow(this.locators.memberRows.filter({ hasText: email }));
-  }
-
-  async addMember(email: string): Promise<void> {
-    await this.locators.memberEmailInput.fill(email);
-    await this.locators.addMemberButton.click();
-  }
-
-  async expectMemberEmailInvalid(kind: ValidityKind): Promise<void> {
-    await expectFieldInvalid(this.locators.memberEmailInput, kind);
-  }
-
-  async expectMembersCount(count: number): Promise<void> {
-    await expect(this.locators.membersHeading).toHaveText(`Учасники (${count})`);
   }
 
   // Deletion

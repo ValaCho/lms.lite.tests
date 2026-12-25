@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
-import { captureApiCall, type ApiCall } from '../../../utils/apiCall';
-import { expectFieldInvalid, type ValidityKind } from '../../../utils/validation';
-import { ExerciseCard } from '../../components';
+import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
+import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
+import { ExerciseCard } from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import type { ChapterTab } from './ChapterPage.types';
 import { ChapterPageLocators } from './ChapterPageLocators';
@@ -27,19 +27,10 @@ export class ChapterPage extends BasePage {
     await expect(this.locators.tabs.filter({ hasText: name })).toHaveAttribute('aria-selected', 'true');
   }
 
-  async expectTabText(text: string): Promise<void> {
-    await expect(this.locators.tabPanel).toContainText(text);
-  }
-
   // Notes
   async markAsRead(): Promise<void> {
     await this.locators.markAsReadButton.click();
     // The button changes only after the mark is saved
-    await expect(this.locators.unmarkAsReadButton).toBeVisible();
-  }
-
-  async expectRead(): Promise<void> {
-    await expect(this.locators.readMarker).toBeVisible();
     await expect(this.locators.unmarkAsReadButton).toBeVisible();
   }
 
@@ -78,19 +69,5 @@ export class ChapterPage extends BasePage {
 
   async expectHomeworkNotSubmitted(): Promise<void> {
     await expect(this.locators.homeworkStatus).toHaveCount(0);
-  }
-
-  // Navigation
-  async goToNextChapter(): Promise<void> {
-    await this.locators.nextChapterLink.click();
-  }
-
-  async goToResults(): Promise<void> {
-    await this.locators.resultsLink.click();
-  }
-
-  async expectLastChapter(): Promise<void> {
-    await expect(this.locators.previousChapterLink).toBeVisible();
-    await expect(this.locators.nextChapterLink).toHaveCount(0);
   }
 }

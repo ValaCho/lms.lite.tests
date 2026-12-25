@@ -1,25 +1,21 @@
 import { expect, type Page } from '@playwright/test';
 import {
-  ChapterForm,
   CollapsibleSection,
   ExerciseForm,
   type CodeData,
   type QuizData,
-} from '../../components';
+} from '@app/ui/components';
 import { BasePage } from '../BasePage';
 import { AdminChapterEditPageLocators } from './AdminChapterEditPageLocators';
 
 export class AdminChapterEditPage extends BasePage {
   url = '/admin/courses';
 
-  readonly contentForm: ChapterForm;
-
   private readonly locators: AdminChapterEditPageLocators;
 
   constructor(page: Page) {
     super(page);
     this.locators = new AdminChapterEditPageLocators(page);
-    this.contentForm = new ChapterForm(this.locators.contentForm);
   }
 
   async preview(): Promise<void> {

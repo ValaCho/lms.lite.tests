@@ -1,5 +1,5 @@
-import type { ValidityKind } from '../../app/utils/validation';
-import { uniqueStamp } from '../../app/utils/unique';
+import type { ValidityKind } from '@app/utils/validation';
+import { uniqueStamp } from '@app/utils/uniqueTitle';
 import type { NewUser } from './users';
 
 export const SESSION_COOKIE = 'dojo_session';
@@ -16,12 +16,6 @@ export const authTexts = {
 export const unknownUserEmail = () => `e2e-unknown-${uniqueStamp()}@dojo.test`;
 
 export const wrongPassword = () => `wrong-${uniqueStamp()}`;
-
-// DDT: pages that a guest (no session) must not see
-export const protectedPages = [
-  { id: 'E2E-0008', title: 'dashboard', path: '/dashboard' },
-  { id: 'E2E-0009', title: 'admin courses', path: '/admin/courses' },
-];
 
 // DDT: sign-up input that the browser must block
 export const invalidSignUpCases: {

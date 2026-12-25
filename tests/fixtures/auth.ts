@@ -1,6 +1,6 @@
 import { test as base } from '@playwright/test';
-import { signInViaApi } from '../../app/api/authApi';
-import { sessionFile } from '../../app/utils/session';
+import { signInViaApi } from '@app/api/authApi';
+import { sessionFile } from '@app/utils/session';
 import { studentUser, type SeededUser } from '../data';
 
 export type AuthFixtures = {

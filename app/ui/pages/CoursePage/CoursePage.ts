@@ -31,14 +31,6 @@ export class CoursePage extends BasePage {
     await expect(this.locators.title).toHaveText(title);
   }
 
-  async expectChapterListed(title: string): Promise<void> {
-    await expect(this.locators.chapters.filter({ hasText: title })).toBeVisible();
-  }
-
-  async expectChapterNotListed(title: string): Promise<void> {
-    await expect(this.locators.chapters.filter({ hasText: title })).toHaveCount(0);
-  }
-
   // Markdown became a real heading and its source ("## ...") is not shown
   async expectDescriptionHeading(heading: string): Promise<void> {
     await expect(this.locators.description.getByRole('heading', { name: heading })).toBeVisible();

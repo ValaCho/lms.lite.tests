@@ -1,5 +1,5 @@
 import { expect, type Locator } from '@playwright/test';
-import { acceptNextDialog } from '../../../utils/dialog';
+import { acceptNextDialog } from '@app/utils/dialog';
 import { BaseComponent } from '../BaseComponent';
 import { CollapsibleSectionLocators } from './CollapsibleSectionLocators';
 

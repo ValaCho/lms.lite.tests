@@ -1,1 +1,0 @@
-export { AdminCoursesPage } from './AdminCoursesPage';

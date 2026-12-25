@@ -9,7 +9,7 @@ import {
   DashboardPage,
   SignInPage,
   SignUpPage,
-} from '../../app/ui/pages';
+} from '@app/ui/pages';
 
 // Only pages are registered here: components are reached through their page
 export type PageFixtures = {

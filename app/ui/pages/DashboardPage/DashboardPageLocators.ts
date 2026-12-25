@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { CourseProgressCard } from '../../components';
+import { CourseProgressCard } from '@app/ui/components';
 
 // The site has no data-test attributes, so ids/classes/names are used.
 export class DashboardPageLocators {

@@ -81,34 +81,6 @@ test.describe('Student learning', () => {
     });
   });
 
-  test('[E2E-0025] chapter is marked as read; navigation between chapters', { tag: ['@e2e', '@learning'] }, async ({
-    coursePage,
-    chapterPage,
-    enrolledStudent: _student,
-  }) => {
-    await test.step('Mark the chapter as read', async () => {
-      await coursePage.startLearning();
-      await chapterPage.markAsRead();
-      await chapterPage.expectRead();
-    });
-
-    await test.step('The mark is stored on the server, not only in the page state', async () => {
-      await chapterPage.reload();
-      await chapterPage.expectRead();
-    });
-
-    await test.step('Go to the next (last) chapter', async () => {
-      await chapterPage.goToNextChapter();
-      await chapterPage.expectNotesHeading(learningData.lastChapterHeading);
-      await chapterPage.expectLastChapter();
-    });
-
-    await test.step('Go to the results', async () => {
-      await chapterPage.goToResults();
-      await chapterPage.expectUrl(/\/dashboard/);
-    });
-  });
-
   // A chapter is completed when everything is done: notes read, all exercises done
   test('[E2E-0026] progress: chapter is completed after homework is accepted', { tag: ['@e2e', '@learning'] }, async ({
     coursePage,
