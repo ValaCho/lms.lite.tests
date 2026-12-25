@@ -1,6 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
 
-// The site has no data-test attributes, so ids/classes/names are used.
 export class AdminCoursesPageLocators {
   readonly newCourseForm: Locator;
   readonly courseLinks: Locator;

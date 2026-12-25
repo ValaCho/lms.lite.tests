@@ -10,3 +10,4 @@ export { DashboardPage } from './DashboardPage/DashboardPage';
 export { SignInPage } from './SignInPage/SignInPage';
 export { SignUpPage } from './SignUpPage/SignUpPage';
 export type { SignUpData, SignUpField } from './SignUpPage/SignUpPage.types';
+export { StaticPage } from './StaticPage';

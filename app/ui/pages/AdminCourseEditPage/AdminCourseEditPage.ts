@@ -11,8 +11,6 @@ import { BasePage } from '../BasePage';
 import { AdminCourseEditPageLocators } from './AdminCourseEditPageLocators';
 
 export class AdminCourseEditPage extends BasePage {
-  url = '/admin/courses';
-
   readonly settingsForm: CourseForm;
   readonly newChapterSection: CollapsibleSection;
 
@@ -26,7 +24,7 @@ export class AdminCourseEditPage extends BasePage {
   }
 
   async openBySlug(slug: string): Promise<void> {
-    await this.openPath(`${this.url}/${slug}`);
+    await this.openPath(this.pathOf(slug));
   }
 
   async saveSettings(data: CourseFormData): Promise<void> {
@@ -34,7 +32,6 @@ export class AdminCourseEditPage extends BasePage {
     await this.settingsForm.save();
   }
 
-  // Chapters
   async addChapter(title: string, published: boolean): Promise<void> {
     await this.newChapterSection.expand();
 
@@ -42,8 +39,6 @@ export class AdminCourseEditPage extends BasePage {
 
     await chapterForm.fill({ title, published });
     await chapterForm.submit();
-
-    // After creation the site opens the chapter editor - go back to the course page
     await this.page.waitForURL(/\/chapters\//);
     await this.locators.backToCourseLink.click();
     await this.page.waitForURL((url) => !url.pathname.includes('/chapters/'));
@@ -58,7 +53,6 @@ export class AdminCourseEditPage extends BasePage {
     await expect(this.locators.chapterLinks.filter({ hasText: title })).toBeVisible();
   }
 
-  // Homework
   homeworkByStudent(studentName: string): HomeworkSubmission {
     return new HomeworkSubmission(
       this.locators.homeworkSubmissions.filter({
@@ -67,22 +61,23 @@ export class AdminCourseEditPage extends BasePage {
     );
   }
 
-  // Deletion
   async deleteCourse(): Promise<void> {
     acceptNextDialog(this.page);
     await this.locators.deleteCourseButton.click();
     await this.page.waitForURL(/\/admin\/courses\/?$/);
   }
 
-  // Used for cleanup: the course may already be deleted by the test itself.
-  // Existence is checked with an HTTP request (not a page visit), so a deleted course
-  // does not leave a 404 in the browser console.
+  // Used for cleanup: the course may already be deleted by the test itself
   async deleteCourseIfExists(slug: string): Promise<void> {
-    const response = await this.page.request.get(`${this.url}/${slug}`);
+    const response = await this.page.request.get(this.pathOf(slug));
 
     if (response.ok()) {
       await this.openBySlug(slug);
       await this.deleteCourse();
     }
+  }
+
+  private pathOf(slug: string): string {
+    return `/admin/courses/${slug}`;
   }
 }

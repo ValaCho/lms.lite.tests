@@ -3,8 +3,6 @@ import { BasePage } from '../BasePage';
 import { CoursePageLocators } from './CoursePageLocators';
 
 export class CoursePage extends BasePage {
-  url = '/courses';
-
   private readonly locators: CoursePageLocators;
 
   constructor(page: Page) {
@@ -13,7 +11,7 @@ export class CoursePage extends BasePage {
   }
 
   async openBySlug(slug: string): Promise<void> {
-    await this.openPath(`${this.url}/${slug}`);
+    await this.openPath(`/courses/${slug}`);
   }
 
   async enroll(): Promise<void> {
@@ -21,7 +19,6 @@ export class CoursePage extends BasePage {
     await expect(this.locators.startLearningLink).toBeVisible();
   }
 
-  // Opens the first chapter
   async startLearning(): Promise<void> {
     await this.locators.startLearningLink.click();
     await this.expectUrl(/\/learn\//);
@@ -31,7 +28,6 @@ export class CoursePage extends BasePage {
     await expect(this.locators.title).toHaveText(title);
   }
 
-  // Markdown became a real heading and its source ("## ...") is not shown
   async expectDescriptionHeading(heading: string): Promise<void> {
     await expect(this.locators.description.getByRole('heading', { name: heading })).toBeVisible();
     await expect(this.locators.description).not.toContainText('##');

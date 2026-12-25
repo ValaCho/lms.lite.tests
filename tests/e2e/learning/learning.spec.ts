@@ -1,18 +1,14 @@
 import { test, expect } from '@fixtures';
 import { DEMO_COURSE, learningData } from '@data';
 
-// Each test works with a new student (enrolledStudent)
 test.use({ userToLogin: null });
 
 test.describe('Student learning', () => {
-  test('[E2E-0023] chapter tabs, quiz and JS exercise', { tag: ['@e2e', '@learning'] }, async ({
+  test('[E2E-0023] chapter tabs', { tag: ['@e2e', '@learning'] }, async ({
     coursePage,
     chapterPage,
     enrolledStudent: _student,
   }) => {
-    const quiz = chapterPage.exerciseByTitle(learningData.quizTitle);
-    const code = chapterPage.exerciseByTitle(learningData.codeTitle);
-
     await test.step('Open the chapter: notes tab is selected by default', async () => {
       await coursePage.startLearning();
       await chapterPage.expectTabSelected('Конспект');
@@ -27,28 +23,58 @@ test.describe('Student learning', () => {
 
     await test.step('Switch to the exercises tab', async () => {
       await chapterPage.selectTab('Вправи');
-      await quiz.expectVisible();
-      await code.expectRunTestsAvailable();
+      await chapterPage.expectTabSelected('Вправи');
+      await chapterPage.exerciseByTitle(learningData.quizTitle).expectVisible();
+      await chapterPage.exerciseByTitle(learningData.codeTitle).expectVisible();
+    });
+  });
+
+  test('[E2E-0031] quiz: a correct answer is accepted', { tag: ['@e2e', '@learning'] }, async ({
+    coursePage,
+    chapterPage,
+    enrolledStudent: _student,
+  }) => {
+    const quiz = chapterPage.exerciseByTitle(learningData.quizTitle);
+
+    await test.step('Open the exercises tab', async () => {
+      await coursePage.startLearning();
+      await chapterPage.selectTab('Вправи');
     });
 
-    await test.step('Quiz: the button is disabled until an option is chosen, then the answer is correct', async () => {
+    await test.step('The button is disabled until an option is chosen', async () => {
       await quiz.expectCheckAnswerDisabled();
       await quiz.chooseAnswer(learningData.correctQuizAnswer);
       await quiz.expectCheckAnswerEnabled();
+    });
 
+    await test.step('The answer is sent to the API and is correct', async () => {
       const apiCall = await quiz.checkAnswerAndCaptureApiCall();
 
       expect(apiCall.status).toBe(200);
       expect(apiCall.response).toEqual({ passed: true });
       await quiz.expectAnswerCorrect();
     });
+  });
 
-    await test.step('JS exercise: a wrong solution fails the tests', async () => {
+  test('[E2E-0032] JS exercise: wrong and correct solutions', { tag: ['@e2e', '@learning'] }, async ({
+    coursePage,
+    chapterPage,
+    enrolledStudent: _student,
+  }) => {
+    const code = chapterPage.exerciseByTitle(learningData.codeTitle);
+
+    await test.step('Open the exercises tab', async () => {
+      await coursePage.startLearning();
+      await chapterPage.selectTab('Вправи');
+      await code.expectRunTestsAvailable();
+    });
+
+    await test.step('A wrong solution fails the tests', async () => {
       await code.runCode(learningData.wrongSolution);
       await code.expectTestFailed(1);
     });
 
-    await test.step('JS exercise: a correct solution passes all the tests', async () => {
+    await test.step('A correct solution passes all the tests', async () => {
       await code.runCode(learningData.correctSolution);
       await code.expectAllTestsPassed(learningData.codeTestsCount);
     });

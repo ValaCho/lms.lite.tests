@@ -2,12 +2,11 @@ import { expect, type Page } from '@playwright/test';
 import type { Credentials } from '@app/api/authApi';
 import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
 import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { SignInPageLocators } from './SignInPageLocators';
 
-export class SignInPage extends BasePage {
-  url = '/sign-in';
-
+export class SignInPage extends StaticPage {
+  readonly url = '/sign-in';
   private readonly locators: SignInPageLocators;
 
   constructor(page: Page) {
@@ -15,7 +14,6 @@ export class SignInPage extends BasePage {
     this.locators = new SignInPageLocators(page);
   }
 
-  // The way a guest gets here: the site root, then the link in the header
   async openFromHome(): Promise<void> {
     await this.openPath('/');
     await this.openFromHeader();

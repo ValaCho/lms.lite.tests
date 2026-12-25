@@ -1,11 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import { CourseProgressCard } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { DashboardPageLocators } from './DashboardPageLocators';
 
-export class DashboardPage extends BasePage {
-  url = '/dashboard';
-
+export class DashboardPage extends StaticPage {
+  readonly url = '/dashboard';
   private readonly locators: DashboardPageLocators;
 
   constructor(page: Page) {

@@ -11,13 +11,10 @@ export const authTexts = {
   welcome: (name: string) => `Вітаємо, ${name}`,
 };
 
-// The server allows 20 sign-ins per email in 15 minutes, successful ones included, then answers 429.
-// Failed-login tests use a throwaway email so they do not spend the limit of the shared accounts.
 export const unknownUserEmail = () => `e2e-unknown-${uniqueStamp()}@dojo.test`;
 
 export const wrongPassword = () => `wrong-${uniqueStamp()}`;
 
-// DDT: sign-up input that the browser must block
 export const invalidSignUpCases: {
   id: string;
   title: string;

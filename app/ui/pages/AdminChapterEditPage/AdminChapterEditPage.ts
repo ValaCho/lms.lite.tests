@@ -9,8 +9,6 @@ import { BasePage } from '../BasePage';
 import { AdminChapterEditPageLocators } from './AdminChapterEditPageLocators';
 
 export class AdminChapterEditPage extends BasePage {
-  url = '/admin/courses';
-
   private readonly locators: AdminChapterEditPageLocators;
 
   constructor(page: Page) {

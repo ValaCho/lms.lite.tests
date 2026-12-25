@@ -11,7 +11,6 @@ import {
   SignUpPage,
 } from '@app/ui/pages';
 
-// Only pages are registered here: components are reached through their page
 export type PageFixtures = {
   adminChapterEditPage: AdminChapterEditPage;
   adminCourseEditPage: AdminCourseEditPage;

@@ -4,11 +4,8 @@ import { test as base } from './pages';
 export type TestCourse = ReturnType<typeof createTestCourse> & { slug: string };
 
 export type CourseFixtures = {
-  // For courses created by the test itself: they are deleted in teardown even if the test failed
   courseTracker: { track: (slug: string) => void };
-  // An unpublished course, deleted after the test. Needs userToLogin: adminUser.
   testCourse: TestCourse;
-  // Title of a published chapter inside testCourse
   testChapter: string;
 };
 
@@ -34,7 +31,6 @@ export const test = base.extend<CourseFixtures>({
 
     await use({ slug, ...data });
 
-    // Teardown runs even if the test failed
     await adminCourseEditPage.deleteCourseIfExists(slug);
   },
 

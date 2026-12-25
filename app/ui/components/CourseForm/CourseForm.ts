@@ -4,7 +4,6 @@ import { BaseForm } from '../BaseForm';
 import type { CourseFormData } from './CourseForm.types';
 import { CourseFormLocators } from './CourseFormLocators';
 
-// The same form creates a course (courses list) and edits it (course page)
 export class CourseForm extends BaseForm {
   private readonly locators: CourseFormLocators;
 

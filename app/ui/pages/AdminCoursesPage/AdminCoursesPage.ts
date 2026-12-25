@@ -1,13 +1,11 @@
 import { expect, type Page } from '@playwright/test';
 import { CourseForm, type CourseFormData } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { AdminCoursesPageLocators } from './AdminCoursesPageLocators';
 
-export class AdminCoursesPage extends BasePage {
-  url = '/admin/courses';
-
+export class AdminCoursesPage extends StaticPage {
+  readonly url = '/admin/courses';
   readonly newCourseForm: CourseForm;
-
   private readonly locators: AdminCoursesPageLocators;
 
   constructor(page: Page) {
@@ -20,7 +18,6 @@ export class AdminCoursesPage extends BasePage {
     return this.locators.courseLinks.count();
   }
 
-  // Opens the list, creates a course and returns its slug
   async createCourse(data: CourseFormData): Promise<string> {
     await this.open();
     await this.newCourseForm.fill(data);
@@ -28,7 +25,6 @@ export class AdminCoursesPage extends BasePage {
     return this.waitForCreatedCourse();
   }
 
-  // After creation the site opens the page of the new course
   async waitForCreatedCourse(): Promise<string> {
     await this.page.waitForURL(/\/admin\/courses\/[^/]+$/);
     return new URL(this.page.url()).pathname.split('/').pop()!;

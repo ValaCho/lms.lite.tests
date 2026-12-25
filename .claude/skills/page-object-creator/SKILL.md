@@ -38,6 +38,7 @@ app/ui/
     <Name>Modal/ ...
   pages/
     BasePage.ts                   # owns header + footer
+    StaticPage.ts                 # BasePage + url and open(), for pages with a constant address
     index.ts
     CoursesCatalogPage/
       CoursesCatalogPage.ts
@@ -95,6 +96,8 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 - Constructors:
   - **Singleton** components and modals take `Page` and choose their own root: `super(page.locator('header'))`.
   - **Repeatable** components take the `root: Locator` of one instance: `new CourseCard(cardLocator)`.
+- A page with a constant address extends `StaticPage` (`url` + `open()`). A page whose address has a slug or an id extends
+  `BasePage` and gets its own method (`openBySlug(slug)`), so nobody can open the wrong page with `open()`.
 - `BasePage` creates `header` and `footer` once; every page inherits them (`dashboardPage.header.expectSignedIn()`).
 - A page exposes the components/modals it contains as **`readonly` public fields** named after the block in
   camelCase (`newCourseForm`, `settingsForm`, `newChapterSection`). Tests reach them through the page:

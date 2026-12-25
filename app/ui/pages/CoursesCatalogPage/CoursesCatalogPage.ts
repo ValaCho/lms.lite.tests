@@ -1,11 +1,10 @@
 import { expect, type Page } from '@playwright/test';
 import { CourseCard } from '@app/ui/components';
-import { BasePage } from '../BasePage';
+import { StaticPage } from '../StaticPage';
 import { CoursesCatalogPageLocators } from './CoursesCatalogPageLocators';
 
-export class CoursesCatalogPage extends BasePage {
-  url = '/courses';
-
+export class CoursesCatalogPage extends StaticPage {
+  readonly url = '/courses';
   private readonly locators: CoursesCatalogPageLocators;
 
   constructor(page: Page) {
@@ -38,8 +37,6 @@ export class CoursesCatalogPage extends BasePage {
     await expect(this.locators.categoryOptions.filter({ hasText: category })).toHaveCount(1);
   }
 
-  // The form reloads the whole page. waitForURL also waits for the load event: leaving a page that is
-  // still loading makes Next.js report "Connection closed" in the console.
   private async applyFilters(parameter: 'q' | 'category', value: string): Promise<void> {
     await this.locators.findButton.click();
     await this.page.waitForURL((url) => url.searchParams.get(parameter) === value);

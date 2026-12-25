@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 
-// What a test needs to know about an API call made by the UI
 export type ApiCall = {
   status: number;
   request: unknown;

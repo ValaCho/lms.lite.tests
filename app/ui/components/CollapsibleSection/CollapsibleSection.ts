@@ -3,7 +3,6 @@ import { acceptNextDialog } from '@app/utils/dialog';
 import { BaseComponent } from '../BaseComponent';
 import { CollapsibleSectionLocators } from './CollapsibleSectionLocators';
 
-// <details> block of the admin pages: new chapter, new exercise, an existing exercise
 export class CollapsibleSection extends BaseComponent {
   static readonly selector = 'details.section';
 
@@ -14,7 +13,6 @@ export class CollapsibleSection extends BaseComponent {
     this.locators = new CollapsibleSectionLocators(root);
   }
 
-  // Root for the form component that lives inside the section
   get formRoot(): Locator {
     return this.locators.contentForm;
   }
