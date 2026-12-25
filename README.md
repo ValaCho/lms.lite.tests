@@ -74,6 +74,6 @@ tests/
 
 ## CI
 
-Workflow [Automation e2e tests](.github/workflows/playwright.yml) запускається для кожного pull request і після змін у `main`. Вручну: Actions → Automation e2e tests → Run workflow. Він збирає застосунок у папці `lms-app`, запускає його з демо-даними й проганяє тести. Звіт зберігається в артефакті `playwright-report`.
+Workflow [Automation e2e tests](.github/workflows/playwright.yml) запускається лише вручну: Actions → Automation e2e tests → Run workflow. Він збирає застосунок у папці `lms-app`, запускає його з демо-даними й проганяє тести. Звіт зберігається в артефакті `playwright-report`.
 
 Потрібні секрети репозиторію `ADMIN_PASSWORD` і `STUDENT_PASSWORD`. Застосунок створює користувачів із цими паролями. Кожен має містити щонайменше 8 символів.
