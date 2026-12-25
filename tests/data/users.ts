@@ -1,7 +1,7 @@
 import type { Credentials } from '../../app/api/authApi';
 import { env } from '../../app/config/env';
 import type { UserRole } from '../../app/utils/session';
-import { uniqueStamp } from '../../app/utils/unique';
+import { uniqueStamp } from '../../app/utils/uniqueTitle';
 
 // Seeded users with a saved session: test.use({ userToLogin: adminUser })
 export type SeededUser = Credentials & { role: UserRole };

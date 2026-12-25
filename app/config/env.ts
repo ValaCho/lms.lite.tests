@@ -1,7 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'node:path';
 
-// Locally the variables come from .env. On CI there is no .env file: they come from GitHub secrets.
 dotenv.config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
 
 function required(name: string): string {

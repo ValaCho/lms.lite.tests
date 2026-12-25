@@ -27,12 +27,10 @@ app/ui/
     Header/
       Header.ts
       HeaderLocators.ts
-      index.ts
     CourseForm/
       CourseForm.ts
       CourseFormLocators.ts
       CourseForm.types.ts         # optional, only when there are types
-      index.ts
     CourseCard/ ...
   modals/                         # does not exist yet, see "Current state of the repo"
     BaseModal.ts                  # extends BaseComponent
@@ -44,20 +42,19 @@ app/ui/
     CoursesCatalogPage/
       CoursesCatalogPage.ts
       CoursesCatalogPageLocators.ts
-      index.ts
 ```
 
-- One folder per class, named after the class: `<Name>.ts`, `<Name>Locators.ts`, optional `<Name>.types.ts`,
-  `index.ts`. Pages end in `Page`, modals end in `Modal`, components have no suffix (`Header`, `CourseCard`,
+- One folder per class, named after the class: `<Name>.ts`, `<Name>Locators.ts`, optional `<Name>.types.ts`.
+  No `index.ts` inside class folders. Pages end in `Page`, modals end in `Modal`, components have no suffix (`Header`, `CourseCard`,
   `MemberRow`, `ExerciseForm`).
 - Each layer has a barrel (`components/index.ts`, `modals/index.ts`, `pages/index.ts`) that re-exports its base class
-  and every folder. Export types with `export type`.
-- Path aliases in `tsconfig.json` (`compilerOptions.paths`): `@pages`, `@components`, `@fixtures`, `@data`. Add
-  `"@modals": ["./app/ui/modals/index.ts"]` only when the folder exists. `include` already covers `app/**/*.ts`.
+  and every class by its file path (`./Header/Header`). Export types with `export type`.
+- Path aliases in `tsconfig.json` (`compilerOptions.paths`): only `@fixtures` and `@data`. Pages,
+  components and modals are imported by relative paths. `include` already covers `app/**/*.ts`.
 
-> **Current state of the repo (check before relying on it):** `pages/` and `components/` exist. `modals/` and
-> `@modals` do not: the LMS has no modal windows, only native `confirm()` dialogs. For those call
-> `acceptNextDialog(page)` from `app/utils/dialog.ts` before the click. Create `modals/` (base class, barrel, alias)
+> **Current state of the repo (check before relying on it):** `pages/` and `components/` exist. `modals/` does
+> not: the LMS has no modal windows, only native `confirm()` dialogs. For those call
+> `acceptNextDialog(page)` from `app/utils/dialog.ts` before the click. Create `modals/` (base class, barrel)
 > the first time a real modal appears in the UI.
 
 ## Dependency rules (prevents import cycles)
@@ -70,10 +67,10 @@ pages  ──►  modals  ──►  components
 - Pages may use modals and components; modals may use components; components may use other components.
   **Never import upward** (a component never imports a modal or page; a modal never imports a page).
 - Inside `app/ui`, import another layer through its barrel with a relative path (`../../components`,
-  `../../modals`). Inside a folder, import siblings directly (`./HeaderLocators`, `../BaseComponent`) — never your
-  own layer's barrel.
+  `../../modals`). Within a layer, import files directly (`./HeaderLocators`, `../BaseComponent`,
+  `../CollapsibleSection/CollapsibleSection`) — never your own layer's barrel.
 - `app/` never imports from `tests/`.
-- Tests and fixtures may use the aliases (`@pages`, `@modals`, `@components`).
+- Tests and fixtures use the `@fixtures` and `@data` aliases; fixtures import pages by relative path.
 
 ## When to extract a component or modal
 
@@ -148,8 +145,8 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 2. Inspect the live page with `playwright-cli` (named session, e.g. `-s=po`, `close` it at the end). Its browser
    does not use `playwright.config.ts`, so pass the full URL. Identify the blocks on the page and check which
    already exist in `app/ui/components/` and `app/ui/modals/`.
-3. Create missing components/modals first (bottom-up): base class if missing → Locators → class → folder `index.ts`
-   → layer barrel → tsconfig alias.
+3. Create missing components/modals first (bottom-up): base class if missing → Locators → class
+   → layer barrel.
 4. Create or update the page: Locators for page-only elements, `readonly` fields for composed blocks, methods.
    Update `app/ui/pages/index.ts`.
 5. Register every **new page** in `tests/fixtures/pages.ts` (import, `PageFixtures` member, fixture). Components and

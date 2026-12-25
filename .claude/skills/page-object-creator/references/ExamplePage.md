@@ -204,17 +204,11 @@ test.describe('Course catalog', () => {
 
 ## Barrels
 
-`app/ui/pages/CoursesCatalogPage/index.ts`
-
-```typescript
-export { CoursesCatalogPage } from './CoursesCatalogPage';
-```
-
-`app/ui/pages/index.ts` re-exports every page:
+Only the layer has a barrel: class folders have no `index.ts`. `app/ui/pages/index.ts` re-exports every page:
 
 ```typescript
 export { BasePage } from './BasePage';
-export { CoursesCatalogPage } from './CoursesCatalogPage';
+export { CoursesCatalogPage } from './CoursesCatalogPage/CoursesCatalogPage';
 ```
 
 Register every new page in `tests/fixtures/pages.ts`. Components and modals are not fixtures.

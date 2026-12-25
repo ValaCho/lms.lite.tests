@@ -1,1 +1,0 @@
-export { CoursesCatalogPage } from './CoursesCatalogPage';

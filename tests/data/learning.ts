@@ -1,4 +1,4 @@
-import { uniqueStamp } from '../../app/utils/unique';
+import { uniqueStamp } from '../../app/utils/uniqueTitle';
 
 export const learningData = {
   notesHeading: 'Від вимоги до перевірки',

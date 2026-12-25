@@ -1,4 +1,4 @@
-import { uniqueName } from '../../app/utils/unique';
+import { uniqueName } from '../../app/utils/uniqueTitle';
 import { studentUser } from './users';
 
 export const createTestCourse = () => {

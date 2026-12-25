@@ -1,5 +1,5 @@
 import type { ValidityKind } from '../../app/utils/validation';
-import { uniqueStamp } from '../../app/utils/unique';
+import { uniqueStamp } from '../../app/utils/uniqueTitle';
 import type { NewUser } from './users';
 
 export const SESSION_COOKIE = 'dojo_session';
