@@ -21,7 +21,6 @@ export const test = base.extend<ConsoleFixtures>({
       const errors: string[] = [];
 
       collectConsoleErrors(context, errors);
-
       await use(errors);
 
       const unexpected = errors.filter((error) => !allowedConsoleErrors?.test(error));

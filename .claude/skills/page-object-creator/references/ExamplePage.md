@@ -4,19 +4,17 @@ The code below is copied from the repo. If a file has changed since, the file wi
 
 ## `app/ui/pages/BasePage.ts`
 
-Header and footer are on every page, so `BasePage` creates them once.
+The navbar is on every page, so `BasePage` creates it once.
 
 ```typescript
 import { expect, type Cookie, type Page } from '@playwright/test';
-import { Footer, Header } from '@app/ui/components';
+import { Navbar } from '@app/ui/components';
 
 export abstract class BasePage {
-  readonly header: Header;
-  readonly footer: Footer;
+  readonly navbar: Navbar;
 
   constructor(protected readonly page: Page) {
-    this.header = new Header(page);
-    this.footer = new Footer(page);
+    this.navbar = new Navbar(page);
   }
 
   // For addresses without a constant url, e.g. a course page with a slug
@@ -190,7 +188,7 @@ test.describe('Course catalog', () => {
 });
 ```
 
-- Header/footer are reached through any page: `await catalogPage.header.expectSignedIn()`.
+- The navbar is reached through any page: `await catalogPage.navbar.expectSignedIn()`.
 - A composed block is reached by field: `await adminCoursesPage.newCourseForm.submit()`.
 
 ## Barrels

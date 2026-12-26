@@ -17,7 +17,7 @@ test.describe('Sign up validation', () => {
       await test.step('The browser blocks the submit and highlights the field', async () => {
         await signUpPage.expectFieldInvalid(field, violation);
         await signUpPage.expectUrl(/\/sign-up/);
-        await signUpPage.header.expectSignedOut();
+        await signUpPage.navbar.expectSignedOut();
       });
     });
   });

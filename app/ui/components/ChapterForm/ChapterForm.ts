@@ -13,7 +13,7 @@ export class ChapterForm extends BaseForm {
   }
 
   async fill({ title, published }: ChapterFormData): Promise<void> {
-    if (title !== undefined) await this.locators.titleInput.fill(title);
-    if (published !== undefined) await this.locators.publishedCheckbox.setChecked(published);
+    await this.locators.titleInput.fill(title);
+    await this.locators.publishedCheckbox.setChecked(published);
   }
 }

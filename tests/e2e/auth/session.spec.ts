@@ -17,8 +17,8 @@ test.describe('Session', () => {
     });
 
     await test.step('Logout removes the session cookie', async () => {
-      await dashboardPage.header.signOut();
-      await dashboardPage.header.expectSignedOut();
+      await dashboardPage.navbar.signOut();
+      await dashboardPage.navbar.expectSignedOut();
       await dashboardPage.expectNoCookie(SESSION_COOKIE);
     });
   });

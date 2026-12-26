@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import {
-  CollapsibleSection,
+  DetailsSection,
   ExerciseForm,
   type CodeData,
   type QuizData,
@@ -53,8 +53,8 @@ export class AdminChapterEditPage extends BasePage {
     return new ExerciseForm(section.formRoot);
   }
 
-  private exerciseSection(summary: string): CollapsibleSection {
-    return new CollapsibleSection(
+  private exerciseSection(summary: string): DetailsSection {
+    return new DetailsSection(
       this.locators.exerciseSections.filter({
         has: this.page.locator('summary', { hasText: summary }),
       }),

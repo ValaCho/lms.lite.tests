@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import type { Credentials } from '@app/api/authApi';
-import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
+import { captureApiCall, type ApiCall } from '@app/api/apiCall';
 import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
 import { StaticPage } from '../StaticPage';
 import { SignInPageLocators } from './SignInPageLocators';
@@ -16,11 +16,11 @@ export class SignInPage extends StaticPage {
 
   async openFromHome(): Promise<void> {
     await this.openPath('/');
-    await this.openFromHeader();
+    await this.openFromNavbar();
   }
 
-  async openFromHeader(): Promise<void> {
-    await this.header.openSignIn();
+  async openFromNavbar(): Promise<void> {
+    await this.navbar.openSignIn();
     await this.expectUrl(/\/sign-in/);
   }
 

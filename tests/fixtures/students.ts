@@ -1,6 +1,6 @@
 import { mergeTests } from '@playwright/test';
 import { AdminCourseEditPage } from '@app/ui/pages';
-import { sessionFile } from '@app/utils/session';
+import { sessionFile } from '@app/api/authApi';
 import { adminUser, createUniqueUser, DEMO_COURSE, type NewUser } from '../data';
 import { collectConsoleErrors, test as consoleTest } from './console';
 import { test as coursesTest } from './courses';

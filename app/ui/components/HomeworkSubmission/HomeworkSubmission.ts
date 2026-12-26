@@ -1,16 +1,16 @@
 import type { Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
-import { CollapsibleSection } from '../CollapsibleSection/CollapsibleSection';
+import { DetailsSection } from '../DetailsSection/DetailsSection';
 import type { ReviewDecision } from './HomeworkSubmission.types';
 import { HomeworkSubmissionLocators } from './HomeworkSubmissionLocators';
 
 export class HomeworkSubmission extends BaseComponent {
-  private readonly section: CollapsibleSection;
+  private readonly section: DetailsSection;
   private readonly locators: HomeworkSubmissionLocators;
 
   constructor(root: Locator) {
     super(root);
-    this.section = new CollapsibleSection(root);
+    this.section = new DetailsSection(root);
     this.locators = new HomeworkSubmissionLocators(root);
   }
 

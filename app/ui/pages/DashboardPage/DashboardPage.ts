@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { CourseProgressCard } from '@app/ui/components';
+import { CourseCard } from '@app/ui/components';
 import { StaticPage } from '../StaticPage';
 import { DashboardPageLocators } from './DashboardPageLocators';
 
@@ -12,8 +12,8 @@ export class DashboardPage extends StaticPage {
     this.locators = new DashboardPageLocators(page);
   }
 
-  courseByTitle(title: string): CourseProgressCard {
-    return new CourseProgressCard(
+  courseByTitle(title: string): CourseCard {
+    return new CourseCard(
       this.locators.courseCards.filter({ has: this.page.getByRole('heading', { name: title }) }),
     );
   }

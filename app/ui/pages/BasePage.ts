@@ -1,13 +1,11 @@
 import { expect, type Cookie, type Page } from '@playwright/test';
-import { Footer, Header } from '@app/ui/components';
+import { Navbar } from '@app/ui/components';
 
 export abstract class BasePage {
-  readonly header: Header;
-  readonly footer: Footer;
+  readonly navbar: Navbar;
 
   constructor(protected readonly page: Page) {
-    this.header = new Header(page);
-    this.footer = new Footer(page);
+    this.navbar = new Navbar(page);
   }
 
   async openPath(path: string): Promise<void> {

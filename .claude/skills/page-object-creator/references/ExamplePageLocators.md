@@ -5,7 +5,7 @@ The code below is copied from the repo. If a file has changed since, the file wi
 
 ## Page locators — scoped to `page`
 
-Only elements that belong to this page and do not repeat. Shared blocks (header, cards, forms) live in
+Only elements that belong to this page and do not repeat. Shared blocks (navbar, cards, forms) live in
 their components.
 
 ```typescript

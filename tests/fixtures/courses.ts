@@ -38,7 +38,7 @@ export const test = base.extend<CourseFixtures>({
     const title = createChapterTitle('1');
 
     await adminCourseEditPage.openBySlug(testCourse.slug);
-    await adminCourseEditPage.addChapter(title, true);
+    await adminCourseEditPage.addChapter(title);
     await adminCourseEditPage.expectChapterListed(title);
     await use(title);
   },

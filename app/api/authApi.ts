@@ -1,7 +1,14 @@
 import { expect, type APIRequestContext } from '@playwright/test';
+import path from 'node:path';
 import { env } from '@app/config/env';
 
 export type Credentials = { email: string; password: string };
+
+export type UserRole = 'student' | 'admin';
+
+// Where the signed-in session of each role is saved
+export const sessionFile = (role: UserRole): string =>
+  path.resolve(__dirname, '../../.auth', `${role}.json`);
 
 export async function signInViaApi(
   request: APIRequestContext,
@@ -12,5 +19,5 @@ export async function signInViaApi(
     data: { email, password },
   });
 
-  expect(response.status(), `API sign-in as ${email}`).toBe(200);
+  expect(response.status(), `Sign-in as ${email}`).toBe(200);
 }

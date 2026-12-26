@@ -1,7 +1,6 @@
 import type { Locator } from '@playwright/test';
 
-// The site has no data-test attributes, so roles and visible texts are used.
-export class HeaderLocators {
+export class NavbarLocators {
   readonly signInLink: Locator;
   readonly signUpLink: Locator;
   readonly signOutButton: Locator;

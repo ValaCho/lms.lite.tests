@@ -1,8 +1,6 @@
 {
   "name": "lms.lite.tests",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
@@ -16,8 +14,6 @@
     "type": "git",
     "url": "git+https://github.com/ValaCho/lms.lite.tests.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {

@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { CollapsibleSection } from '@app/ui/components';
+import { DetailsSection } from '@app/ui/components';
 
 // The site has no data-test attributes, so ids/classes/names are used.
 export class AdminChapterEditPageLocators {
@@ -10,6 +10,6 @@ export class AdminChapterEditPageLocators {
   constructor(page: Page) {
     this.previewLink = page.getByRole('link', { name: 'Переглянути розділ' });
     this.exercisesHeading = page.getByRole('heading', { name: /^Вправи/ });
-    this.exerciseSections = page.locator(CollapsibleSection.selector);
+    this.exerciseSections = page.locator(DetailsSection.selector);
   }
 }
