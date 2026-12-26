@@ -1,11 +1,11 @@
 ---
 name: page-object-creator
-description: Create or extend Page Objects, Components and Modals for the Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/modals, app/ui/components) and composition. Use when the user asks for a new page class, page methods or locators, or for a reusable UI block (header, footer, course card, exercise card, homework submission, course/chapter form, collapsible section) or a modal/dialog, or when a page object duplicates locators that belong to a shared block.
+description: Create or extend Page Objects, Components and Modals for the Playwright project in this repo, using a component-based structure (app/ui/pages, app/ui/modals, app/ui/components) and composition. Use when the user asks for a new page class, page methods or locators, or for a reusable UI block (navbar, course card, exercise card, homework submission, course/chapter form, details section) or a modal/dialog, or when a page object duplicates locators that belong to a shared block.
 ---
 
 # Page Object creator (component-based)
 
-The LMS UI is built from repeated blocks: every page has the same header and footer, cards repeat in the catalog and
+The LMS UI is built from repeated blocks: every page has the same navbar, cards repeat in the catalog and
 on the dashboard, and the same course and chapter forms are used to create and to edit. Model the UI the same way:
 **pages are composed of components and modals**, and each block is described exactly once.
 
@@ -13,7 +13,7 @@ Read the references in this skill's folder before writing code and match their s
 
 | File | Shows |
 | --- | --- |
-| `references/ExamplePage.md` | `BasePage` with header/footer, and pages that compose components |
+| `references/ExamplePage.md` | `BasePage` with navbar, and pages that compose components |
 | `references/ExamplePageLocators.md` | Locators classes for pages (scoped to `page`) and components (scoped to `root`) |
 
 ## Folder structure
@@ -24,9 +24,9 @@ app/ui/
     BaseComponent.ts
     BaseForm.ts                   # extends BaseComponent: submit() and save()
     index.ts                      # barrel: base classes + every component folder
-    Header/
-      Header.ts
-      HeaderLocators.ts
+    Navbar/
+      Navbar.ts
+      NavbarLocators.ts
     CourseForm/
       CourseForm.ts
       CourseFormLocators.ts
@@ -37,7 +37,7 @@ app/ui/
     index.ts
     <Name>Modal/ ...
   pages/
-    BasePage.ts                   # owns header + footer
+    BasePage.ts                   # owns navbar
     StaticPage.ts                 # BasePage + url and open(), for pages with a constant address
     index.ts
     CoursesCatalogPage/
@@ -46,10 +46,10 @@ app/ui/
 ```
 
 - One folder per class, named after the class: `<Name>.ts`, `<Name>Locators.ts`, optional `<Name>.types.ts`.
-  No `index.ts` inside class folders. Pages end in `Page`, modals end in `Modal`, components have no suffix (`Header`, `CourseCard`,
+  No `index.ts` inside class folders. Pages end in `Page`, modals end in `Modal`, components have no suffix (`Navbar`, `CourseCard`,
   `ExerciseForm`).
 - Each layer has a barrel (`components/index.ts`, `modals/index.ts`, `pages/index.ts`) that re-exports its base class
-  and every class by its file path (`./Header/Header`). Export types with `export type`.
+  and every class by its file path (`./Navbar/Navbar`). Export types with `export type`.
 - Path aliases in `tsconfig.json` (`compilerOptions.paths`): `@fixtures`, `@data` and `@app/*`. Use
   `@app/...` across areas (`@app/ui/components`, `@app/utils/dialog`) and relative paths for neighbours (`../BasePage`). `include` already covers `app/**/*.ts`.
 
@@ -68,8 +68,8 @@ pages  ──►  modals  ──►  components
 - Pages may use modals and components; modals may use components; components may use other components.
   **Never import upward** (a component never imports a modal or page; a modal never imports a page).
 - Inside `app/ui`, import another layer through its barrel with the alias (`@app/ui/components`,
-  `@app/ui/modals`). Within a layer, import files directly (`./HeaderLocators`, `../BaseComponent`,
-  `../CollapsibleSection/CollapsibleSection`) — never your own layer's barrel.
+  `@app/ui/modals`). Within a layer, import files directly (`./NavbarLocators`, `../BaseComponent`,
+  `../DetailsSection/DetailsSection`) — never your own layer's barrel.
 - `app/` never imports from `tests/`.
 - Tests use the `@fixtures` and `@data` aliases; fixtures import pages from `@app/ui/pages`.
 
@@ -77,7 +77,7 @@ pages  ──►  modals  ──►  components
 
 Extract when **any** of these is true:
 
-1. The block appears on 2+ pages (header, footer, course form, chapter form, collapsible section).
+1. The block appears on 2+ pages (navbar, course form, chapter form, details section).
 2. The block repeats within one page (course cards, exercise cards, homework submissions).
 3. It is a dialog with an open/close lifecycle → **modal** (overlay over the page, opened by an action, has a close
    button/Escape). Everything else embedded in the layout is a **component**.
@@ -92,13 +92,13 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 ## Composition rules
 
 - `BaseComponent` holds a `root: Locator`. Every locator of a component is built **from `root`**, never from `page`,
-  so the same class works for any instance (the 3rd course card, the header on any page).
+  so the same class works for any instance (the 3rd course card, the navbar on any page).
 - Constructors:
   - **Singleton** components and modals take `Page` and choose their own root: `super(page.locator('header'))`.
   - **Repeatable** components take the `root: Locator` of one instance: `new CourseCard(cardLocator)`.
 - A page with a constant address extends `StaticPage` (`url` + `open()`). A page whose address has a slug or an id extends
   `BasePage` and gets its own method (`openBySlug(slug)`), so nobody can open the wrong page with `open()`.
-- `BasePage` creates `header` and `footer` once; every page inherits them (`dashboardPage.header.expectSignedIn()`).
+- `BasePage` creates `navbar` once; every page inherits it (`dashboardPage.navbar.expectSignedIn()`).
 - A page exposes the components/modals it contains as **`readonly` public fields** named after the block in
   camelCase (`newCourseForm`, `settingsForm`, `newChapterSection`). Tests reach them through the page:
   `adminCoursesPage.newCourseForm.submit()`.
@@ -136,7 +136,7 @@ Mention any remaining duplicates you saw in your reply instead of refactoring un
 - Modal open/closed is asserted with `toBeVisible()` / `toBeHidden()` on the root, not with state classes.
 - Getters return what the UI shows as strings; counts and totals that tests compare are returned as numbers.
 - When a test needs the status or body of an API call made by the UI, use `captureApiCall` from
-  `app/utils/apiCall.ts` and return `ApiCall`.
+  `app/api/apiCall.ts` and return `ApiCall`.
 - After an action that reloads the whole page (the catalog filters), wait for the new URL with `waitForURL`. Leaving a
   page that is still loading makes Next.js report "Connection closed" in the console, and the test fails.
 - No `waitForTimeout`, no `networkidle` (ESLint errors).

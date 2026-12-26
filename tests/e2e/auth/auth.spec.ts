@@ -13,10 +13,10 @@ test.describe('Authorization', () => {
       expect(apiCall.request).toMatchObject({ email: studentUser.email });
     });
 
-    await test.step('Dashboard opens and the student role is shown in the header', async () => {
+    await test.step('Dashboard opens and the student role is shown in the navbar', async () => {
       await dashboardPage.expectUrl(/\/dashboard/);
-      await dashboardPage.header.expectUserName(authTexts.studentRole);
-      await dashboardPage.header.expectSignedIn();
+      await dashboardPage.navbar.expectUserName(authTexts.studentRole);
+      await dashboardPage.navbar.expectSignedIn();
     });
   });
 
@@ -35,8 +35,8 @@ test.describe('Authorization', () => {
     });
 
     await test.step('The new account works: log out and log back in', async () => {
-      await dashboardPage.header.signOut();
-      await signInPage.openFromHeader();
+      await dashboardPage.navbar.signOut();
+      await signInPage.openFromNavbar();
       await signInPage.signIn(user);
       await dashboardPage.expectUrl(/\/dashboard/);
     });
@@ -73,7 +73,7 @@ test.describe('Authorization: rejected by the server', () => {
 
     await test.step('An error is shown and the user stays signed out', async () => {
       await signInPage.expectUrl(/\/sign-in/);
-      await signInPage.header.expectSignedOut();
+      await signInPage.navbar.expectSignedOut();
       await signInPage.expectError(authTexts.invalidCredentialsError);
     });
   });
@@ -88,11 +88,11 @@ test.describe('Authorization: rejected by the server', () => {
       await signUpPage.openFromHome();
       await signUpPage.signUp(user);
       await dashboardPage.expectUrl(/\/dashboard/);
-      await dashboardPage.header.signOut();
+      await dashboardPage.navbar.signOut();
     });
 
     await test.step('Signing up again with the same email is rejected', async () => {
-      await signUpPage.openFromHeader();
+      await signUpPage.openFromNavbar();
       await signUpPage.signUp(user);
       await signUpPage.expectError(authTexts.duplicateEmailError);
       await signUpPage.expectUrl(/\/sign-up/);

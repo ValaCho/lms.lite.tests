@@ -32,7 +32,7 @@ import { test, expect } from '../../fixtures'; // or: from '@fixtures'
 Whenever a Page Object is created in `app/ui/pages/` — including via the `page-object-creator` skill —
 add it to `tests/fixtures/pages.ts` in the same change. Components (`app/ui/components/`) and modals
 (`app/ui/modals/`) are NOT registered: tests reach them through their owning page (`productPage.addToCartModal`,
-`cartPage.header`). No page object is finished until this is done. Three edits:
+`cartPage.navbar`). No page object is finished until this is done. Three edits:
 
 1. Add `XPage` to the import list from the pages barrel: `import { ..., XPage } from '@app/ui/pages';`
    (export it from `app/ui/pages/index.ts` first).

@@ -1,6 +1,5 @@
-import type { Credentials } from '@app/api/authApi';
+import type { Credentials, UserRole } from '@app/api/authApi';
 import { env } from '@app/config/env';
-import type { UserRole } from '@app/utils/session';
 import { uniqueStamp } from '@app/utils/uniqueTitle';
 
 export type SeededUser = Credentials & { role: UserRole };
@@ -23,7 +22,7 @@ export const createUniqueUser = (overrides: Partial<NewUser> = {}): NewUser => {
 
   return {
     name: `E2E User ${stamp}`,
-    email: `e2e-signup-${stamp}@dojo.test`,
+    email: `e2e-${stamp}@dojo.test`,
     password: `Test-${stamp}!`,
     ...overrides,
   };

@@ -15,11 +15,11 @@ export class SignUpPage extends StaticPage {
 
   async openFromHome(): Promise<void> {
     await this.openPath('/');
-    await this.openFromHeader();
+    await this.openFromNavbar();
   }
 
-  async openFromHeader(): Promise<void> {
-    await this.header.openSignUp();
+  async openFromNavbar(): Promise<void> {
+    await this.navbar.openSignUp();
     await this.expectUrl(/\/sign-up/);
   }
 

@@ -1,11 +1,10 @@
 import { expect, type Locator } from '@playwright/test';
-import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
+import { captureApiCall, type ApiCall } from '@app/api/apiCall';
 import { BaseComponent } from '../BaseComponent';
 import { ExerciseCardLocators } from './ExerciseCardLocators';
 
 export class ExerciseCard extends BaseComponent {
   static readonly selector = 'article.panel';
-
   private readonly locators: ExerciseCardLocators;
 
   constructor(root: Locator) {

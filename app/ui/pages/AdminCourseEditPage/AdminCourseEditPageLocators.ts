@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { CollapsibleSection } from '@app/ui/components';
+import { DetailsSection } from '@app/ui/components';
 
 export class AdminCourseEditPageLocators {
   readonly settingsForm: Locator;
@@ -15,14 +15,14 @@ export class AdminCourseEditPageLocators {
       .filter({ has: page.getByRole('heading', { name: 'Налаштування курсу' }) })
       .locator('form');
     this.newChapterSection = page
-      .locator(CollapsibleSection.selector)
+      .locator(DetailsSection.selector)
       .filter({ has: page.locator('summary', { hasText: 'Новий розділ' }) });
     this.chapterLinks = page.locator('#main a[href*="/chapters/"]');
     this.backToCourseLink = page.getByRole('link', { name: '← До курсу' });
     this.homeworkSubmissions = page
       .locator('section.panel')
       .filter({ has: page.getByRole('heading', { name: 'Домашні роботи' }) })
-      .locator(CollapsibleSection.selector);
+      .locator(DetailsSection.selector);
     this.deleteCourseButton = page.getByRole('button', { name: 'Видалити курс' });
   }
 }

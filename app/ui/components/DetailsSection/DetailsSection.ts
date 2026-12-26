@@ -1,16 +1,15 @@
 import { expect, type Locator } from '@playwright/test';
 import { acceptNextDialog } from '@app/utils/dialog';
 import { BaseComponent } from '../BaseComponent';
-import { CollapsibleSectionLocators } from './CollapsibleSectionLocators';
+import { DetailsSectionLocators } from './DetailsSectionLocators';
 
-export class CollapsibleSection extends BaseComponent {
+export class DetailsSection extends BaseComponent {
   static readonly selector = 'details.section';
-
-  private readonly locators: CollapsibleSectionLocators;
+  private readonly locators: DetailsSectionLocators;
 
   constructor(root: Locator) {
     super(root);
-    this.locators = new CollapsibleSectionLocators(root);
+    this.locators = new DetailsSectionLocators(root);
   }
 
   get formRoot(): Locator {

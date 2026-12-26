@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 
-export class CourseProgressCardLocators {
+export class CourseCardLocators {
   readonly completedChapters: Locator;
 
   constructor(root: Locator) {

@@ -1,4 +1,4 @@
 export type ChapterFormData = {
-  title?: string;
-  published?: boolean;
+  title: string;
+  published: boolean;
 };

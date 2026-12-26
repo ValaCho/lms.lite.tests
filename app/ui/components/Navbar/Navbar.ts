@@ -1,13 +1,13 @@
 import { expect, type Page } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
-import { HeaderLocators } from './HeaderLocators';
+import { NavbarLocators } from './NavbarLocators';
 
-export class Header extends BaseComponent {
-  private readonly locators: HeaderLocators;
+export class Navbar extends BaseComponent {
+  private readonly locators: NavbarLocators;
 
   constructor(page: Page) {
     super(page.locator('header'));
-    this.locators = new HeaderLocators(this.root);
+    this.locators = new NavbarLocators(this.root);
   }
 
   async openSignIn(): Promise<void> {

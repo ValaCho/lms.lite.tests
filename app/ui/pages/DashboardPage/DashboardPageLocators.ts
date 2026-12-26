@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { CourseProgressCard } from '@app/ui/components';
+import { CourseCard } from '@app/ui/components';
 
 export class DashboardPageLocators {
   readonly welcomeMessage: Locator;
@@ -7,6 +7,6 @@ export class DashboardPageLocators {
 
   constructor(page: Page) {
     this.welcomeMessage = page.locator('#main > p.muted');
-    this.courseCards = page.locator(`#main ${CourseProgressCard.selector}`);
+    this.courseCards = page.locator(`#main ${CourseCard.selector}`);
   }
 }

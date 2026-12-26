@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 import { acceptNextDialog } from '@app/utils/dialog';
 import {
   ChapterForm,
-  CollapsibleSection,
+  DetailsSection,
   CourseForm,
   HomeworkSubmission,
   type CourseFormData,
@@ -12,7 +12,7 @@ import { AdminCourseEditPageLocators } from './AdminCourseEditPageLocators';
 
 export class AdminCourseEditPage extends BasePage {
   readonly settingsForm: CourseForm;
-  readonly newChapterSection: CollapsibleSection;
+  readonly newChapterSection: DetailsSection;
 
   private readonly locators: AdminCourseEditPageLocators;
 
@@ -20,7 +20,7 @@ export class AdminCourseEditPage extends BasePage {
     super(page);
     this.locators = new AdminCourseEditPageLocators(page);
     this.settingsForm = new CourseForm(this.locators.settingsForm);
-    this.newChapterSection = new CollapsibleSection(this.locators.newChapterSection);
+    this.newChapterSection = new DetailsSection(this.locators.newChapterSection);
   }
 
   async openBySlug(slug: string): Promise<void> {
@@ -32,12 +32,12 @@ export class AdminCourseEditPage extends BasePage {
     await this.settingsForm.save();
   }
 
-  async addChapter(title: string, published: boolean): Promise<void> {
+  async addChapter(title: string): Promise<void> {
     await this.newChapterSection.expand();
 
     const chapterForm = new ChapterForm(this.newChapterSection.formRoot);
 
-    await chapterForm.fill({ title, published });
+    await chapterForm.fill({ title, published: true });
     await chapterForm.submit();
     await this.page.waitForURL(/\/chapters\//);
     await this.locators.backToCourseLink.click();

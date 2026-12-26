@@ -46,13 +46,13 @@ npx playwright test -g "@catalog" --project=chromium     # за тегом
 
 ```text
 app/
-  api/             запити до API (вхід)
+  api/             вхід через API, сесії користувачів, перехоплення відповідей
   config/          змінні оточення
   ui/components/   блоки, що повторюються: шапка, форми, картки
   ui/pages/        сторінки
-  utils/           сесії, унікальні імена, діалоги, перевірка полів
+  utils/           унікальні імена, діалоги, перевірка полів
 tests/
-  auth.setup.ts    вхід через API один раз за прогін
+  setup/           вхід через API один раз за прогін
   data/            тестові дані (@data)
   fixtures/        фікстури Playwright (@fixtures)
   e2e/             тести за розділами: auth, catalog, admin, learning
@@ -75,6 +75,6 @@ tests/
 
 ## CI
 
-Workflow [Automation e2e tests](.github/workflows/playwright.yml) запускається лише вручну: Actions → Automation e2e tests → Run workflow. Він збирає застосунок у папці `lms-app`, запускає його з демо-даними й проганяє тести. Звіт зберігається в артефакті `playwright-report`.
+Workflow [Automation e2e tests](.github/workflows/playwright.yml) запускається лише вручну: Actions → Automation e2e tests → Run workflow. У полі `Which tests to run` можна вибрати тег: `@e2e` (усі тести, типово), `@auth`, `@catalog`, `@admin` або `@learning`. Workflow збирає застосунок у папці `lms-app`, запускає його з демо-даними й проганяє тести. Звіт зберігається в артефакті `playwright-report`.
 
 Потрібні секрети репозиторію `ADMIN_PASSWORD` і `STUDENT_PASSWORD`. Застосунок створює користувачів із цими паролями. Кожен має містити щонайменше 8 символів.

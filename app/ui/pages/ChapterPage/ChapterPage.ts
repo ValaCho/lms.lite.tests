@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { captureApiCall, type ApiCall } from '@app/utils/apiCall';
+import { captureApiCall, type ApiCall } from '@app/api/apiCall';
 import { expectFieldInvalid, type ValidityKind } from '@app/utils/validation';
 import { ExerciseCard } from '@app/ui/components';
 import { BasePage } from '../BasePage';

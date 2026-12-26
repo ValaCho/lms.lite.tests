@@ -107,7 +107,6 @@ test.describe('Student learning', () => {
     });
   });
 
-  // A chapter is completed when everything is done: notes read, all exercises done
   test('[E2E-0026] progress: chapter is completed after homework is accepted', { tag: ['@e2e', '@learning'] }, async ({
     coursePage,
     chapterPage,

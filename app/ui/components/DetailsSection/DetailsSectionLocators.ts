@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test';
 
-export class CollapsibleSectionLocators {
+export class DetailsSectionLocators {
   readonly summary: Locator;
   readonly contentForm: Locator;
 

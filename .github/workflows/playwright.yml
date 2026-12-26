@@ -2,6 +2,12 @@ name: Automation e2e tests
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Which tests to run
+        type: choice
+        default: '@e2e'
+        options: ['@e2e', '@auth', '@catalog', '@admin', '@learning']
 
 concurrency:
   group: playwright-${{ github.ref }}
@@ -90,7 +96,8 @@ jobs:
         env:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
-        run: npm test
+          TEST_TAG: ${{ inputs.tag }}
+        run: npm test -- --grep "$TEST_TAG"
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
